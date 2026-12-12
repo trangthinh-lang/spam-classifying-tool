@@ -1,0 +1,2 @@
+# Pure-Python stdlib runtime for Vercel Serverless Functions (zero external deps).
+# For local model retraining (`python code.py train`), install `requirements-train.txt`.

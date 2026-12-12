@@ -1,0 +1,3 @@
+# Dependencies required only when retraining the ML models locally (`python code.py train`).
+scikit-learn>=1.3
+joblib>=1.3

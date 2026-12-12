@@ -1,0 +1,1841 @@
+{
+  "updated_at": "2026-12-11T14:40:38.080842+00:00",
+  "total_emails": 227,
+  "total_domains": 2,
+  "emails": {
+    "55x3m8@bma.biglobe.ne.jp": {
+      "value": "55x3m8@bma.biglobe.ne.jp",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "7.11.95sr@gmail.com": {
+      "value": "7.11.95sr@gmail.com",
+      "kind": "email",
+      "reason": "Email người gửi đã có trong Blacklist (sefinek / tự động chặn); Mô hình ML nhận diện nội dung có dấu hiệu SPAM (73%); Phát hiện từ khóa rủi ro: inheritance",
+      "score": 1.0,
+      "source": "auto-detector",
+      "added_at": "2026-12-11T14:40:23.835555+00:00"
+    },
+    "abhishekarora.s@hotmail.com": {
+      "value": "abhishekarora.s@hotmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "adam.saad@albridiinvestmentae.loan": {
+      "value": "adam.saad@albridiinvestmentae.loan",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "adedububoluwatife@gmail.com": {
+      "value": "adedububoluwatife@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "admin@apjstonework.co.za": {
+      "value": "admin@apjstonework.co.za",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "admin@bestdgital.com": {
+      "value": "admin@bestdgital.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "admin@bsonlinebooks.com": {
+      "value": "admin@bsonlinebooks.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "admin@webmaster.com": {
+      "value": "admin@webmaster.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "advisor@flippa.com": {
+      "value": "advisor@flippa.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "akte@mail.erfahrungen.app": {
+      "value": "akte@mail.erfahrungen.app",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "albert.norman9857@gmail.com": {
+      "value": "albert.norman9857@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "albertjackdon38@gmail.com": {
+      "value": "albertjackdon38@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "albertntangu@consultancyint.com": {
+      "value": "albertntangu@consultancyint.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "alfreddralfred@gmail.com": {
+      "value": "alfreddralfred@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "alfredhoward@cornercurepharmaceutical.com": {
+      "value": "alfredhoward@cornercurepharmaceutical.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "amendezm@go.mathworks.com": {
+      "value": "amendezm@go.mathworks.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "andersonarosa57@gmail.com": {
+      "value": "andersonarosa57@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "annie@w-dragon.com": {
+      "value": "annie@w-dragon.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "annup@fluttertechnolabs.com": {
+      "value": "annup@fluttertechnolabs.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "anon@playhaus.io": {
+      "value": "anon@playhaus.io",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "api-noreply@email.z.ai": {
+      "value": "api-noreply@email.z.ai",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "ariel7852.webb@outlook.com": {
+      "value": "ariel7852.webb@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "arjunmishraseo@outlook.com": {
+      "value": "arjunmishraseo@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "austin84646@outlook.com": {
+      "value": "austin84646@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "ayavi261@gmail.com": {
+      "value": "ayavi261@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "barristersergenecesoy4477@tutamail.com": {
+      "value": "barristersergenecesoy4477@tutamail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "bodasss345@gmail.com": {
+      "value": "bodasss345@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "borislav.georgiev@iara.government.bg": {
+      "value": "borislav.georgiev@iara.government.bg",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "bugss.hunter11@gmail.com": {
+      "value": "bugss.hunter11@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "bugss.hunter16@gmail.com": {
+      "value": "bugss.hunter16@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "bulyandaalexander2@hotmail.com": {
+      "value": "bulyandaalexander2@hotmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "c.parein@be-pfizer.com": {
+      "value": "c.parein@be-pfizer.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "carlos@audiovisualesag.es": {
+      "value": "carlos@audiovisualesag.es",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "chameli__kapoor@outlook.com": {
+      "value": "chameli__kapoor@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "champlifezy@gmail.com": {
+      "value": "champlifezy@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "charusharma.web@hotmail.com": {
+      "value": "charusharma.web@hotmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "chrmewebstoresupprt@gmail.com": {
+      "value": "chrmewebstoresupprt@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "clients@testbed.applywave.com": {
+      "value": "clients@testbed.applywave.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "clogstoun.liza@gmail.com": {
+      "value": "clogstoun.liza@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "collabshubopsyt@gmail.com": {
+      "value": "collabshubopsyt@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "contact@aquahelios.de": {
+      "value": "contact@aquahelios.de",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "contact@aquitaine33rsm.com": {
+      "value": "contact@aquitaine33rsm.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "contact@boovefunding.today": {
+      "value": "contact@boovefunding.today",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "contact@carpently.cfd": {
+      "value": "contact@carpently.cfd",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "contact@memoiresminoritaires.fr": {
+      "value": "contact@memoiresminoritaires.fr",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "criewstats@gmail.com": {
+      "value": "criewstats@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "cristianandre948@gmail.com": {
+      "value": "cristianandre948@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "customerservices@selfridges.co.uk": {
+      "value": "customerservices@selfridges.co.uk",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "dakshchauhan.d@hotmail.com": {
+      "value": "dakshchauhan.d@hotmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "daneenelson01@gmail.com": {
+      "value": "daneenelson01@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "dansswere345seo@hotmail.com": {
+      "value": "dansswere345seo@hotmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "danylo.lee316@gmail.com": {
+      "value": "danylo.lee316@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "david@bestdgital.com": {
+      "value": "david@bestdgital.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "davidgbadebo05@gmail.com": {
+      "value": "davidgbadebo05@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "daxhugooffice1@gmail.com": {
+      "value": "daxhugooffice1@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "dctrustlucaszaiden@gmail.com": {
+      "value": "dctrustlucaszaiden@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "declan63@xenatobitfarms.org": {
+      "value": "declan63@xenatobitfarms.org",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "dheeraj.kandari@adaanmail.in": {
+      "value": "dheeraj.kandari@adaanmail.in",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "digitalpublicityweb@outlook.com": {
+      "value": "digitalpublicityweb@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "donationleeshaukee@gmail.com": {
+      "value": "donationleeshaukee@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "drmauriceryan@gmail.com": {
+      "value": "drmauriceryan@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "edu@saigontourist.net": {
+      "value": "edu@saigontourist.net",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "efcho20@outlook.kr": {
+      "value": "efcho20@outlook.kr",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "elvishm5665@outlook.com": {
+      "value": "elvishm5665@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "enquiry@llcstandardgeology.com": {
+      "value": "enquiry@llcstandardgeology.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "ethanwestbrook355@gmail.com": {
+      "value": "ethanwestbrook355@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "eulalia.chow@msn.com": {
+      "value": "eulalia.chow@msn.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "expert@myorange.ci": {
+      "value": "expert@myorange.ci",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "f.shumbusho@ur.ac.rw": {
+      "value": "f.shumbusho@ur.ac.rw",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "fluharty.romaine@yahoo.com": {
+      "value": "fluharty.romaine@yahoo.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "francisbacon1114@gmail.com": {
+      "value": "francisbacon1114@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "ginger.adey79@outlook.com": {
+      "value": "ginger.adey79@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "goldstockinvestsandloan@zohomail.com": {
+      "value": "goldstockinvestsandloan@zohomail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "grace.harris@meetalignerrhq.com": {
+      "value": "grace.harris@meetalignerrhq.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "gradu8345@gmail.com": {
+      "value": "gradu8345@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "guillaume.tanoh@cicables.ci": {
+      "value": "guillaume.tanoh@cicables.ci",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "guillermo@pygsagroup.com": {
+      "value": "guillermo@pygsagroup.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "hampton@smtp.oaosu.ru": {
+      "value": "hampton@smtp.oaosu.ru",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "hd001001@att.net": {
+      "value": "hd001001@att.net",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "heart-and-sol@mail.beehiiv.com": {
+      "value": "heart-and-sol@mail.beehiiv.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "helen.the.banker@gmail.com": {
+      "value": "helen.the.banker@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "hello@mail.redditfa.st": {
+      "value": "hello@mail.redditfa.st",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "hosenbuxzakir@gmail.com": {
+      "value": "hosenbuxzakir@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "ici@service.guk150.com": {
+      "value": "ici@service.guk150.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "inayat99081122@gmail.com": {
+      "value": "inayat99081122@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "inesliviaz@gmail.com": {
+      "value": "inesliviaz@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "info-jnzs@s1.adsfbih.gov.ba": {
+      "value": "info-jnzs@s1.adsfbih.gov.ba",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "info@bestiptv4k.com": {
+      "value": "info@bestiptv4k.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "info@daviddory.com": {
+      "value": "info@daviddory.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "info@eurostar.lv": {
+      "value": "info@eurostar.lv",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "info@fosdick.dnaico.com": {
+      "value": "info@fosdick.dnaico.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "info@sidewaycompanyllc.com": {
+      "value": "info@sidewaycompanyllc.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "info@thetechnobrand.com": {
+      "value": "info@thetechnobrand.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "info@ubuy.com": {
+      "value": "info@ubuy.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "info@unicom.net.np": {
+      "value": "info@unicom.net.np",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "info@vinnymack.com": {
+      "value": "info@vinnymack.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "info@yenilmezhirdavat.com": {
+      "value": "info@yenilmezhirdavat.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "ip-violations-report@brandmonitor.com.br": {
+      "value": "ip-violations-report@brandmonitor.com.br",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "issakarachid26@gmail.com": {
+      "value": "issakarachid26@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "jay.ai.automation@emp0.com": {
+      "value": "jay.ai.automation@emp0.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "jeetagarwalj@outlook.com": {
+      "value": "jeetagarwalj@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "jessicawhite4235@outlook.com": {
+      "value": "jessicawhite4235@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "joannariggs278@gmail.com": {
+      "value": "joannariggs278@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "johnjinwork6@gmail.com": {
+      "value": "johnjinwork6@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "jonathan@netnut.io": {
+      "value": "jonathan@netnut.io",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "jonhjames789.dev@gmail.com": {
+      "value": "jonhjames789.dev@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "jons20001@yahoo.com": {
+      "value": "jons20001@yahoo.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "jordan@studytoolguide.com": {
+      "value": "jordan@studytoolguide.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "justina.derouin@outlook.com": {
+      "value": "justina.derouin@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "kate@aiwebproservice.com": {
+      "value": "kate@aiwebproservice.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "kavirsingh.wab@hotmail.com": {
+      "value": "kavirsingh.wab@hotmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "kavita.webexpert@outlook.com": {
+      "value": "kavita.webexpert@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "khaeseong46@gmail.com": {
+      "value": "khaeseong46@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "kimjones@donkingss.com": {
+      "value": "kimjones@donkingss.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "klsekala96@gmail.com": {
+      "value": "klsekala96@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "kora@rolldeos.com": {
+      "value": "kora@rolldeos.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "kun_woohyun00005@hotmail.com": {
+      "value": "kun_woohyun00005@hotmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "laura@smartstreamingott.com": {
+      "value": "laura@smartstreamingott.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "legacyprime98@gmail.com": {
+      "value": "legacyprime98@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "liam754.webb@outlook.com": {
+      "value": "liam754.webb@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "lisa@telcohut.com": {
+      "value": "lisa@telcohut.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "liviaemsleyr9693@hotmail.com": {
+      "value": "liviaemsleyr9693@hotmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "liz@digitalvate.net": {
+      "value": "liz@digitalvate.net",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "liz@thetechnomart.com": {
+      "value": "liz@thetechnomart.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "lizzie.fletcher@maxsocials.net": {
+      "value": "lizzie.fletcher@maxsocials.net",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "lm@laurentmullerdesign.com": {
+      "value": "lm@laurentmullerdesign.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "lorrysarena.org@gmail.com": {
+      "value": "lorrysarena.org@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "lucy@service.lightlove.space": {
+      "value": "lucy@service.lightlove.space",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "mai.taniguchi116@outlook.com": {
+      "value": "mai.taniguchi116@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "mail@business2russia.com": {
+      "value": "mail@business2russia.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "manicmike183@gmail.com": {
+      "value": "manicmike183@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "marek@marwoj.net": {
+      "value": "marek@marwoj.net",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "margaretsmithh@representative.com": {
+      "value": "margaretsmithh@representative.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "marias@geonodenow.com": {
+      "value": "marias@geonodenow.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "marketing@creditsafe.co.jp": {
+      "value": "marketing@creditsafe.co.jp",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "marketing@rossiamall.am": {
+      "value": "marketing@rossiamall.am",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "marvelouspromotion19@gmail.com": {
+      "value": "marvelouspromotion19@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "mary@renewablenet.com": {
+      "value": "mary@renewablenet.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "maxcode0917@gmail.com": {
+      "value": "maxcode0917@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "melvinrobert27@hotmail.com": {
+      "value": "melvinrobert27@hotmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "michael.baker@alignerrbuild.com": {
+      "value": "michael.baker@alignerrbuild.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "mikeroyaryisk@gmail.com": {
+      "value": "mikeroyaryisk@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "mina@biaogebbs.com": {
+      "value": "mina@biaogebbs.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "moagid@dot.gov.za": {
+      "value": "moagid@dot.gov.za",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "mordikaiwingoo8008@hotmail.com": {
+      "value": "mordikaiwingoo8008@hotmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "mr.nasir.ismail001@gmail.com": {
+      "value": "mr.nasir.ismail001@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "mr_nasir@falconsniv.com": {
+      "value": "mr_nasir@falconsniv.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "naginaahsan205@gmail.com": {
+      "value": "naginaahsan205@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "naveen.gupta@nexgenfluoro.com": {
+      "value": "naveen.gupta@nexgenfluoro.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "naya@bavettemaroc.com": {
+      "value": "naya@bavettemaroc.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "nehajainseoservice07@outlook.com": {
+      "value": "nehajainseoservice07@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "neil@mercorprofessionals.com": {
+      "value": "neil@mercorprofessionals.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "nfe@brasildefators.com.br": {
+      "value": "nfe@brasildefators.com.br",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "ngala@larimasamb.com": {
+      "value": "ngala@larimasamb.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "no-reply-@premieragent.com": {
+      "value": "no-reply-@premieragent.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "none44877@cal.py.casio.co.jp": {
+      "value": "none44877@cal.py.casio.co.jp",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "noreply12@short-cut.it": {
+      "value": "noreply12@short-cut.it",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "noreply@cpanel.com": {
+      "value": "noreply@cpanel.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "noreply@inzenyrska-kancelar-ostrava.cz": {
+      "value": "noreply@inzenyrska-kancelar-ostrava.cz",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "noreply@modcon-systens.com": {
+      "value": "noreply@modcon-systens.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "notify@truncadonoticias.com": {
+      "value": "notify@truncadonoticias.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "omar302muhammed@gmail.com": {
+      "value": "omar302muhammed@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "omarmuhammed6922@gmail.com": {
+      "value": "omarmuhammed6922@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "order.vspvgasn@service.kpptkq.cn": {
+      "value": "order.vspvgasn@service.kpptkq.cn",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "partnership@git.promo": {
+      "value": "partnership@git.promo",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "partnership@jayaiautomation.com": {
+      "value": "partnership@jayaiautomation.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "partnership@mail.git.promo": {
+      "value": "partnership@mail.git.promo",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "partnership@mail.jayaiautomation.com": {
+      "value": "partnership@mail.jayaiautomation.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "paruljaiswalseoworkingg@hotmail.com": {
+      "value": "paruljaiswalseoworkingg@hotmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "patsmith78.webb@outlook.com": {
+      "value": "patsmith78.webb@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "pete@all-in-one-marketingplatform.com": {
+      "value": "pete@all-in-one-marketingplatform.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "philjordan12p@gmail.com": {
+      "value": "philjordan12p@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "promo-alert@0-mail.com": {
+      "value": "promo-alert@0-mail.com",
+      "kind": "email",
+      "reason": "Tên miền '0-mail.com' nằm trong danh sách đáng ngờ (said7388/suspicious-email-domains); Nội dung chứa liên kết/email thuộc miền đáng ngờ: 0-mail.com; Mô hình ML nhận diện nội dung có dấu hiệu SPAM (67%); Phát hiện từ khóa rủi ro: nhận quà, trúng thưởng",
+      "score": 1.0,
+      "source": "auto-detector",
+      "added_at": "2026-12-11T14:40:23.831191+00:00"
+    },
+    "qaxemow@gmail.com": {
+      "value": "qaxemow@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "qf.qatar.org.2024@gmail.com": {
+      "value": "qf.qatar.org.2024@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "qf.qatarorg2024@qf.org.qa": {
+      "value": "qf.qatarorg2024@qf.org.qa",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "quotes@be-pfizer.com": {
+      "value": "quotes@be-pfizer.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "remi@donsiller.com": {
+      "value": "remi@donsiller.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "reply@zaragoza.it.com": {
+      "value": "reply@zaragoza.it.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "report@github.mail.xiaokesoso.com": {
+      "value": "report@github.mail.xiaokesoso.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "rhodaschulte20@gmail.com": {
+      "value": "rhodaschulte20@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "s.i.b5599@outlook.com": {
+      "value": "s.i.b5599@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "samexpert278@gmail.com": {
+      "value": "samexpert278@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "sara@yeal.in": {
+      "value": "sara@yeal.in",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "scammer.vip@free-crypto-bonus.xyz": {
+      "value": "scammer.vip@free-crypto-bonus.xyz",
+      "kind": "email",
+      "reason": "Mô hình ML đánh giá tên miền 'free-crypto-bonus.xyz' có rủi ro cao (97%); Mô hình ML nhận diện nội dung có dấu hiệu SPAM (72%); Phát hiện từ khóa rủi ro: click here, suspended, urgent",
+      "score": 1.0,
+      "source": "auto-detector",
+      "added_at": "2026-12-11T14:40:23.838111+00:00"
+    },
+    "security@server.com": {
+      "value": "security@server.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "serban.stratila@imar.ro": {
+      "value": "serban.stratila@imar.ro",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "sergenecesoy62@gmail.com": {
+      "value": "sergenecesoy62@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "servicepaypal01.co.uk@gmail.com": {
+      "value": "servicepaypal01.co.uk@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "shahidibrar8847@gmail.com": {
+      "value": "shahidibrar8847@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "shunt@cvcc.edu": {
+      "value": "shunt@cvcc.edu",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "silviojulio391@gmail.com": {
+      "value": "silviojulio391@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "smtpfox-w18mx@hemorrhoidsclinic.ae": {
+      "value": "smtpfox-w18mx@hemorrhoidsclinic.ae",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "srigadepavan@gmail.com": {
+      "value": "srigadepavan@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "stevenlaa97@gmail.com": {
+      "value": "stevenlaa97@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "stores@triconpolyfabs.com": {
+      "value": "stores@triconpolyfabs.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "support-8b2054ad672@studiolegalecardiota.it": {
+      "value": "support-8b2054ad672@studiolegalecardiota.it",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "support@alignerr.com": {
+      "value": "support@alignerr.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "susheeljoshi9867@outlook.com": {
+      "value": "susheeljoshi9867@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "sz2994025@gmail.com": {
+      "value": "sz2994025@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "tazparfitt@hotmail.com": {
+      "value": "tazparfitt@hotmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "tbanky.exppromotion@gmail.com": {
+      "value": "tbanky.exppromotion@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "test@chatterchat.com": {
+      "value": "test@chatterchat.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "test@ip-192-99-24.net": {
+      "value": "test@ip-192-99-24.net",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "thomaselias778@gmail.com": {
+      "value": "thomaselias778@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "thorson.mable@gmail.com": {
+      "value": "thorson.mable@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "top.news@dailycompanynews.com": {
+      "value": "top.news@dailycompanynews.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "vendor_contractors@adnoccontrator.com": {
+      "value": "vendor_contractors@adnoccontrator.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "vikasmourya1@outlook.com": {
+      "value": "vikasmourya1@outlook.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "violet.linkbuilding@gmail.com": {
+      "value": "violet.linkbuilding@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "virtuowebinnovators@gmail.com": {
+      "value": "virtuowebinnovators@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "vita90@petrovsky.ru": {
+      "value": "vita90@petrovsky.ru",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "vivianleo936@gmail.com": {
+      "value": "vivianleo936@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "vj.jain2704@gmail.com": {
+      "value": "vj.jain2704@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "wajotoibrelu-7751@yopmail.com": {
+      "value": "wajotoibrelu-7751@yopmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "waynepinoko2004@gmail.com": {
+      "value": "waynepinoko2004@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "webachrus@gmail.com": {
+      "value": "webachrus@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "working@alignerr.com": {
+      "value": "working@alignerr.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "xenaa8888@gmail.com": {
+      "value": "xenaa8888@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "yegor256@gmail.com": {
+      "value": "yegor256@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "yjdisantoyjdissemin@gmail.com": {
+      "value": "yjdisantoyjdissemin@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "yukonxl@earthlimk.net": {
+      "value": "yukonxl@earthlimk.net",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "yunjie.lai@aminer.cn": {
+      "value": "yunjie.lai@aminer.cn",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "zenzikelsalldjh@gmail.com": {
+      "value": "zenzikelsalldjh@gmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "zion@nudeh.com": {
+      "value": "zion@nudeh.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    },
+    "zuiqingf@foxmail.com": {
+      "value": "zuiqingf@foxmail.com",
+      "kind": "email",
+      "reason": "Seeded from sefinek/Blacklisted-Emails",
+      "score": 1.0,
+      "source": "sefinek/Blacklisted-Emails",
+      "added_at": "2026-12-11T14:40:09.485591+00:00"
+    }
+  },
+  "domains": {
+    "0-mail.com": {
+      "value": "0-mail.com",
+      "kind": "domain",
+      "reason": "Tên miền '0-mail.com' nằm trong danh sách đáng ngờ (said7388/suspicious-email-domains); Nội dung chứa liên kết/email thuộc miền đáng ngờ: 0-mail.com; Mô hình ML nhận diện nội dung có dấu hiệu SPAM (67%); Phát hiện từ khóa rủi ro: nhận quà, trúng thưởng",
+      "score": 1.0,
+      "source": "auto-detector",
+      "added_at": "2026-12-11T14:40:23.832830+00:00"
+    },
+    "free-crypto-bonus.xyz": {
+      "value": "free-crypto-bonus.xyz",
+      "kind": "domain",
+      "reason": "Mô hình ML đánh giá tên miền 'free-crypto-bonus.xyz' có rủi ro cao (97%); Mô hình ML nhận diện nội dung có dấu hiệu SPAM (72%); Phát hiện từ khóa rủi ro: click here, suspended, urgent",
+      "score": 1.0,
+      "source": "auto-detector",
+      "added_at": "2026-12-11T14:40:23.839599+00:00"
+    }
+  }
+}
