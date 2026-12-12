@@ -1,8 +1,11 @@
 {
   "rewrites": [
     { "source": "/", "destination": "/api?route=ui" },
+    { "source": "/favicon.ico", "destination": "/api?route=favicon" },
     { "source": "/health", "destination": "/api?route=health" },
+    { "source": "/health/", "destination": "/api?route=health" },
     { "source": "/v1/execute", "destination": "/api?route=execute" },
+    { "source": "/v1/execute/", "destination": "/api?route=execute" },
     { "source": "/ui", "destination": "/api?route=ui" },
     { "source": "/ui/", "destination": "/api?route=ui" },
     { "source": "/ui/api/session", "destination": "/api?route=ui-session" },
@@ -10,6 +13,12 @@
     { "source": "/ui/api/batch", "destination": "/api?route=ui-batch" },
     { "source": "/ui/api/demo", "destination": "/api?route=ui-demo" },
     { "source": "/ui/api/stats", "destination": "/api?route=ui-stats" },
-    { "source": "/ui/api/blacklist", "destination": "/api?route=ui-blacklist" }
+    { "source": "/ui/api/blacklist", "destination": "/api?route=ui-blacklist" },
+    { "source": "/api/session", "destination": "/api?route=ui-session" },
+    { "source": "/api/classify", "destination": "/api?route=ui-classify" },
+    { "source": "/api/batch", "destination": "/api?route=ui-batch" },
+    { "source": "/api/demo", "destination": "/api?route=ui-demo" },
+    { "source": "/api/stats", "destination": "/api?route=ui-stats" },
+    { "source": "/api/blacklist", "destination": "/api?route=ui-blacklist" }
   ]
 }

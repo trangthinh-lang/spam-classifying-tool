@@ -389,6 +389,16 @@ class SpamClassifierServiceTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn("<script>Alice</script>", html_str)
 
     async def test_404_and_405_allow_header(self) -> None:
+        # Trailing slashes, mirrored /api/* paths, and /favicon.ico should NOT 404
+        status, _, _ = await _call_asgi(self.app, "GET", "/health/")
+        self.assertEqual(status, 200)
+
+        status, _, _ = await _call_asgi(self.app, "GET", "/api/stats")
+        self.assertEqual(status, 200)
+
+        status, _, _ = await _call_asgi(self.app, "GET", "/favicon.ico")
+        self.assertEqual(status, 204)
+
         status, _, _ = await _call_asgi(self.app, "GET", "/nonexistent")
         self.assertEqual(status, 404)
 

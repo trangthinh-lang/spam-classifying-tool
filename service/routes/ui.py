@@ -33,3 +33,19 @@ async def render_embedded_ui(ctx: RequestContext) -> None:
         is_proxy_verified=bool(proxy_ctx["isProxyVerified"]),
     )
     await ctx.send_html(html_text, extra_headers=_UI_HEADERS)
+
+
+@router.get("/favicon.ico", alias="favicon")
+async def favicon(ctx: RequestContext) -> None:
+    await ctx.send(
+        {
+            "type": "http.response.start",
+            "status": 204,
+            "headers": [
+                (b"server", b"VIETOPS Server"),
+                (b"x-powered-by", b"ASP.NET"),
+                (b"cache-control", b"public, max-age=86400"),
+            ],
+        }
+    )
+    await ctx.send({"type": "http.response.body", "body": b""})

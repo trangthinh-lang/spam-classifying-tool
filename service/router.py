@@ -163,7 +163,12 @@ class ASGIApplication(Router):
         requested_alias = ctx.query_param("route")
         if requested_alias and requested_alias in self._routes_by_alias:
             return self._routes_by_alias[requested_alias]
-        return self._routes_by_path.get(ctx.path)
+        direct = self._routes_by_path.get(ctx.path)
+        if direct is not None:
+            return direct
+        if ctx.path != "/" and ctx.path.endswith("/"):
+            return self._routes_by_path.get(ctx.path.rstrip("/"))
+        return None
 
     async def dispatch(self, ctx: RequestContext) -> None:
         candidates = self._resolve_candidates(ctx)

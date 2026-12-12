@@ -17,10 +17,20 @@ ui_api_router.include_router(session_router)
 ui_api_router.include_router(classify_router)
 ui_api_router.include_router(blacklist_router)
 
+# Mirror under /api/* so both uiPath="/ui" and uiPath="/" work without 404
+root_api_router = Router(
+    prefix="/api",
+    middlewares=(require_proxy_in_production,),
+)
+root_api_router.include_router(session_router)
+root_api_router.include_router(classify_router)
+root_api_router.include_router(blacklist_router)
+
 __all__ = [
     "blacklist_router",
     "classify_router",
     "health_router",
+    "root_api_router",
     "session_router",
     "ui_api_router",
     "ui_router",
