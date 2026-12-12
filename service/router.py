@@ -159,22 +159,58 @@ class ASGIApplication(Router):
         self._routes_by_path = by_path
         self._routes_by_alias = by_alias
 
+    def _lookup_path(self, raw_path: str) -> dict[str, Route] | None:
+        path = raw_path or "/"
+        while "//" in path:
+            path = path.replace("//", "/")
+        if path != "/" and path.endswith("/"):
+            trimmed = path.rstrip("/")
+        else:
+            trimmed = path
+
+        # Collapse accidental repeated /ui prefixes (e.g. /ui/ui/api/classify -> /ui/api/classify)
+        collapsed = trimmed
+        while collapsed == "/ui/ui" or collapsed.startswith("/ui/ui/"):
+            collapsed = collapsed[3:]
+
+        candidates_to_try = [path, trimmed, collapsed]
+        # Also allow /ui/health -> /health, /ui/v1/execute -> /v1/execute when Base URL ends with /ui
+        if collapsed.startswith("/ui/") and len(collapsed) > 4:
+            candidates_to_try.append(collapsed[3:])
+
+        for candidate in candidates_to_try:
+            found = self._routes_by_path.get(candidate)
+            if found is not None:
+                return found
+        return None
+
     def _resolve_candidates(self, ctx: RequestContext) -> dict[str, Route] | None:
         requested_alias = ctx.query_param("route")
         if requested_alias and requested_alias in self._routes_by_alias:
             return self._routes_by_alias[requested_alias]
-        direct = self._routes_by_path.get(ctx.path)
-        if direct is not None:
-            return direct
-        if ctx.path != "/" and ctx.path.endswith("/"):
-            return self._routes_by_path.get(ctx.path.rstrip("/"))
-        return None
+
+        forwarded_path = ctx.query_param("path")
+        if forwarded_path:
+            found = self._lookup_path(forwarded_path)
+            if found is not None:
+                return found
+
+        if ctx.path in ("/api", "/api/", "/api/index", "/api/index/"):
+            return self._routes_by_alias.get("ui")
+
+        return self._lookup_path(ctx.path)
 
     async def dispatch(self, ctx: RequestContext) -> None:
         candidates = self._resolve_candidates(ctx)
         if not candidates:
             await ctx.send_json(
-                404, {"status": "error", "message": "Endpoint not found."}
+                404,
+                {
+                    "status": "error",
+                    "message": "Endpoint not found.",
+                    "path": ctx.query_param("path") or ctx.path,
+                    "method": ctx.method,
+                },
             )
             return
 

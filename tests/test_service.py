@@ -389,18 +389,26 @@ class SpamClassifierServiceTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn("<script>Alice</script>", html_str)
 
     async def test_404_and_405_allow_header(self) -> None:
-        # Trailing slashes, mirrored /api/* paths, and /favicon.ico should NOT 404
-        status, _, _ = await _call_asgi(self.app, "GET", "/health/")
-        self.assertEqual(status, 200)
+        # Trailing slashes, mirrored /api/* paths, doubled /ui/ui/*, catch-all ?path=, and /favicon.ico
+        for method, path, qs, expected in [
+            ("GET", "/health/", "", 200),
+            ("GET", "/ui/health", "", 200),
+            ("GET", "/ui/ui", "", 200),
+            ("GET", "/ui/ui/", "", 200),
+            ("GET", "/api", "", 200),
+            ("GET", "/api/stats", "", 200),
+            ("GET", "/ui/ui/api/stats", "", 200),
+            ("GET", "/api", "path=/ui/ui/api/stats", 200),
+            ("GET", "/api", "path=/ui/health", 200),
+            ("GET", "/favicon.ico", "", 204),
+        ]:
+            with self.subTest(method=method, path=path, qs=qs):
+                status, _, _ = await _call_asgi(self.app, method, path, query_string=qs)
+                self.assertEqual(status, expected)
 
-        status, _, _ = await _call_asgi(self.app, "GET", "/api/stats")
-        self.assertEqual(status, 200)
-
-        status, _, _ = await _call_asgi(self.app, "GET", "/favicon.ico")
-        self.assertEqual(status, 204)
-
-        status, _, _ = await _call_asgi(self.app, "GET", "/nonexistent")
+        status, _, body = await _call_asgi(self.app, "GET", "/nonexistent")
         self.assertEqual(status, 404)
+        self.assertEqual(json.loads(body)["path"], "/nonexistent")
 
         status, headers, _ = await _call_asgi(self.app, "PUT", "/ui/api/blacklist")
         self.assertEqual(status, 405)

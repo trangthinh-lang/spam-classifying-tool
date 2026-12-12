@@ -562,8 +562,11 @@ def render_ui_html(
     }});
 
     function apiUrl(endpoint) {{
-      if (location.pathname === '/') return '/ui/api/' + endpoint;
-      const base = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
+      const p = location.pathname || '/';
+      if (p === '/' || p === '/api' || p === '/api/' || p === '/api/index') {{
+        return '/api/' + endpoint;
+      }}
+      const base = p.endsWith('/') ? p : p + '/';
       return base + 'api/' + endpoint;
     }}
 

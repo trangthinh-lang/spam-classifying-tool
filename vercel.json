@@ -19,6 +19,7 @@
     { "source": "/api/batch", "destination": "/api?route=ui-batch" },
     { "source": "/api/demo", "destination": "/api?route=ui-demo" },
     { "source": "/api/stats", "destination": "/api?route=ui-stats" },
-    { "source": "/api/blacklist", "destination": "/api?route=ui-blacklist" }
+    { "source": "/api/blacklist", "destination": "/api?route=ui-blacklist" },
+    { "source": "/(.*)", "destination": "/api?path=/$1" }
   ]
 }
