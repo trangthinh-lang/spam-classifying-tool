@@ -62,6 +62,21 @@ def _summarize(action: str, output: Any, lang: str) -> str:
             if is_en
             else f"Không tìm thấy '{val}' trong blacklist."
         )
+    if action == "parse_eml" and isinstance(output, dict):
+        count = output.get("count", 0)
+        return (
+            f"Extracted {count} email(s) from EML/MBOX file."
+            if is_en
+            else f"Đã trích xuất {count} email từ tệp EML/MBOX."
+        )
+    if action == "classify_eml" and isinstance(output, dict):
+        total = output.get("total", 0)
+        spam_count = output.get("spamCount", 0)
+        return (
+            f"Analyzed {total} EML message(s) ({spam_count} SPAM)."
+            if is_en
+            else f"Đã phân tích {total} tệp email ({spam_count} thư rác)."
+        )
     if action == "stats":
         return (
             "Retrieved ML model and blacklist statistics."
@@ -130,6 +145,41 @@ async def execute_action(ctx: RequestContext) -> None:
                 auto_blacklist=bool(input_data.get("autoBlacklist", False)),
             )
             canonical = "batch_classify"
+        elif action == "parse_eml":
+            raw_content = (
+                input_data.get("content")
+                or input_data.get("eml")
+                or input_data.get("base64")
+                or ""
+            )
+            enc = str(
+                input_data.get("encoding")
+                or ("base64" if input_data.get("base64") else "utf-8")
+            )
+            output = svc.parse_eml(
+                str(raw_content),
+                filename=str(input_data.get("filename", "")),
+                encoding=enc,
+            )
+            canonical = "parse_eml"
+        elif action == "classify_eml":
+            raw_content = (
+                input_data.get("content")
+                or input_data.get("eml")
+                or input_data.get("base64")
+                or ""
+            )
+            enc = str(
+                input_data.get("encoding")
+                or ("base64" if input_data.get("base64") else "utf-8")
+            )
+            output = svc.classify_eml(
+                str(raw_content),
+                filename=str(input_data.get("filename", "")),
+                encoding=enc,
+                auto_blacklist=bool(input_data.get("autoBlacklist", True)),
+            )
+            canonical = "classify_eml"
         elif action == "blacklist_list":
             output = svc.list_blacklist(
                 kind=str(input_data.get("kind", "all")),

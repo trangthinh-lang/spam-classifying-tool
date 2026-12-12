@@ -19,6 +19,12 @@ from core.datasets import (
     extract_email,
     normalize_domain,
 )
+from core.eml_parser import (
+    ParsedEmail,
+    parse_email_files,
+    parse_email_payload,
+    parse_eml_bytes,
+)
 
 __all__ = [
     "BLACKLIST_JSON",
@@ -33,10 +39,14 @@ __all__ = [
     "LITE_MODEL_PATH",
     "LoadedDatasets",
     "MODEL_PATH",
+    "ParsedEmail",
     "PurePythonLinearModel",
     "SHARED_PUBLIC_PROVIDERS",
     "SpamClassifier",
     "extract_domain",
     "extract_email",
     "normalize_domain",
+    "parse_email_files",
+    "parse_email_payload",
+    "parse_eml_bytes",
 ]

@@ -7,6 +7,7 @@ import threading
 from typing import TYPE_CHECKING, Any
 
 from core.constants import DEMO_SAMPLES
+from core.eml_parser import parse_email_payload
 
 if TYPE_CHECKING:
     from core.classifier import SpamClassifier
@@ -43,6 +44,10 @@ class SpamGuardService:
         subject: str = "",
         body: str = "",
         auto_blacklist: bool = True,
+        email_auth: dict[str, str] | None = None,
+        reply_to: str = "",
+        attachments: list[str] | None = None,
+        extra_links: list[str] | None = None,
     ) -> dict[str, Any]:
         clean_sender = str(sender or "").strip()
         clean_subject = str(subject or "").strip()
@@ -57,11 +62,65 @@ class SpamGuardService:
                 subject=clean_subject,
                 body=clean_body,
                 auto_blacklist=bool(auto_blacklist),
+                email_auth=email_auth,
+                reply_to=reply_to,
+                attachments=attachments,
+                extra_links=extra_links,
             )
             payload = asdict(result)
             payload["verdict"] = "SPAM" if result.is_spam else "HAM"
             payload["risk_level"] = _risk_level(result.risk_score, result.is_spam)
             return payload
+
+    def parse_eml(
+        self,
+        raw: bytes | str,
+        *,
+        filename: str = "",
+        encoding: str = "utf-8",
+    ) -> dict[str, Any]:
+        parsed_list = parse_email_payload(
+            raw, filename=filename, encoding=encoding
+        )
+        emails = [asdict(item) for item in parsed_list]
+        return {"count": len(emails), "emails": emails}
+
+    def classify_eml(
+        self,
+        raw: bytes | str,
+        *,
+        filename: str = "",
+        encoding: str = "utf-8",
+        auto_blacklist: bool = True,
+    ) -> dict[str, Any]:
+        parsed_list = parse_email_payload(
+            raw, filename=filename, encoding=encoding
+        )
+        items: list[dict[str, Any]] = []
+        for parsed in parsed_list:
+            cls_result = self.classify_message(
+                sender=parsed.sender,
+                subject=parsed.subject,
+                body=parsed.body,
+                auto_blacklist=auto_blacklist,
+                email_auth=parsed.auth or None,
+                reply_to=parsed.reply_to,
+                attachments=parsed.attachments or None,
+                extra_links=parsed.links or None,
+            )
+            items.append(
+                {
+                    "email": asdict(parsed),
+                    "classification": cls_result,
+                }
+            )
+        spam_count = sum(1 for it in items if it["classification"]["is_spam"])
+        return {
+            "total": len(items),
+            "spamCount": spam_count,
+            "hamCount": len(items) - spam_count,
+            "items": items,
+        }
 
     def batch_classify(
         self,

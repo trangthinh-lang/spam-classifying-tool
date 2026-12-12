@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 from dataclasses import asdict
 import json
+from pathlib import Path
 import sys
 
 from core import (
@@ -24,7 +25,9 @@ from core import (
     ClassificationResult,
     DEMO_SAMPLES,
     DatasetLoader,
+    ParsedEmail,
     SpamClassifier,
+    parse_email_files,
 )
 from service.config import HOST, PORT
 
@@ -154,6 +157,27 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_check.add_argument("--json", action="store_true", help="Xuất kết quả dạng JSON")
 
+    p_parse_eml = sub.add_parser(
+        "parse-eml", help="Trích xuất email từ file .eml/.mbox hoặc thư mục chứa .eml"
+    )
+    p_parse_eml.add_argument(
+        "paths", nargs="+", type=Path, help="Đường dẫn file .eml/.mbox hoặc thư mục"
+    )
+    p_parse_eml.add_argument("--json", action="store_true", help="Xuất kết quả dạng JSON")
+
+    p_check_eml = sub.add_parser(
+        "check-eml", help="Trích xuất và phân loại SPAM từ file .eml/.mbox hoặc thư mục"
+    )
+    p_check_eml.add_argument(
+        "paths", nargs="+", type=Path, help="Đường dẫn file .eml/.mbox hoặc thư mục"
+    )
+    p_check_eml.add_argument(
+        "--no-blacklist",
+        action="store_true",
+        help="Chỉ kiểm tra, không ghi blacklist",
+    )
+    p_check_eml.add_argument("--json", action="store_true", help="Xuất kết quả dạng JSON")
+
     sub.add_parser("demo", help="Chạy thử với bộ tin nhắn mẫu Việt - Anh")
     sub.add_parser("interactive", help="Chế độ nhập liệu tương tác")
 
@@ -191,6 +215,58 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(asdict(res), ensure_ascii=False, indent=2))
         else:
             _print_result(res)
+        return 0
+
+    if args.command == "parse-eml":
+        parsed_emails = parse_email_files(args.paths)
+        if args.json:
+            print(
+                json.dumps(
+                    [asdict(em) for em in parsed_emails],
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            )
+        else:
+            for idx, em in enumerate(parsed_emails, start=1):
+                print("=" * 68)
+                print(f"[{idx}] File      : {em.filename or 'N/A'}")
+                print(f"    From      : {em.sender_raw or em.sender}")
+                print(f"    Email     : {em.sender}")
+                print(f"    To        : {em.to}")
+                print(f"    Date      : {em.date}")
+                print(f"    Subject   : {em.subject}")
+                if em.auth:
+                    auth_str = ", ".join(f"{k.upper()}={v}" for k, v in em.auth.items())
+                    print(f"    Auth      : {auth_str}")
+                if em.links:
+                    print(f"    Links     : {', '.join(em.links[:5])}")
+                if em.attachments:
+                    print(f"    Đính kèm  : {', '.join(em.attachments)}")
+                preview = em.body[:400] + ("..." if len(em.body) > 400 else "")
+                print(f"    Nội dung  :\n{preview}")
+        return 0
+
+    if args.command == "check-eml":
+        parsed_emails = parse_email_files(args.paths)
+        outputs = []
+        for em in parsed_emails:
+            res = clf.classify(
+                sender=em.sender,
+                subject=em.subject,
+                body=em.body,
+                auto_blacklist=not args.no_blacklist,
+                email_auth=em.auth or None,
+                reply_to=em.reply_to,
+                attachments=em.attachments or None,
+                extra_links=em.links or None,
+            )
+            outputs.append({"email": asdict(em), "classification": asdict(res)})
+            if not args.json:
+                print(f"\n[FILE] {em.filename} | Subject: {em.subject}")
+                _print_result(res)
+        if args.json:
+            print(json.dumps(outputs, ensure_ascii=False, indent=2))
         return 0
 
     if args.command == "demo":

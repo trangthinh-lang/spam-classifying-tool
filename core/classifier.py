@@ -29,6 +29,30 @@ from core.datasets import DatasetLoader, extract_domain, extract_email, normaliz
 
 _WORD_TOKEN_RE = re.compile(r"(?u)\b\w\w+\b")
 _NON_WS_RE = re.compile(r"\S+")
+_RISKY_ATTACHMENT_EXTS = frozenset(
+    {
+        ".exe",
+        ".scr",
+        ".bat",
+        ".cmd",
+        ".com",
+        ".js",
+        ".jse",
+        ".vbs",
+        ".vbe",
+        ".ps1",
+        ".msi",
+        ".hta",
+        ".iso",
+        ".img",
+        ".docm",
+        ".xlsm",
+        ".pptm",
+        ".zip",
+        ".rar",
+        ".7z",
+    }
+)
 
 
 class PurePythonLinearModel:
@@ -430,6 +454,11 @@ class SpamClassifier:
         subject: str = "",
         body: str = "",
         auto_blacklist: bool = True,
+        *,
+        email_auth: dict[str, str] | None = None,
+        reply_to: str = "",
+        attachments: list[str] | None = None,
+        extra_links: list[str] | None = None,
     ) -> ClassificationResult:
         """Classify an email/message and optionally auto-add spam senders to blacklist."""
         self.ensure_ready()
@@ -456,7 +485,10 @@ class SpamClassifier:
             )
 
         embedded_bad_domains: set[str] = set()
-        for url_dom in URL_DOMAIN_RE.findall(full_text):
+        link_sources = list(URL_DOMAIN_RE.findall(full_text))
+        for extra_url in extra_links or ():
+            link_sources.extend(URL_DOMAIN_RE.findall(extra_url))
+        for url_dom in link_sources:
             d = normalize_domain(url_dom)
             if d in self.suspicious_domains or self.blacklist.is_blacklisted_domain(d):
                 embedded_bad_domains.add(d)
@@ -502,21 +534,70 @@ class SpamClassifier:
         if embedded_bad_domains:
             heuristic_boost += 0.30
 
+        # Email header signals from .eml / .mbox files
+        if email_auth:
+            failed_auth = [
+                f"{k.upper()}={v}"
+                for k, v in email_auth.items()
+                if v in ("fail", "softfail", "permerror")
+            ]
+            if failed_auth:
+                heuristic_boost += 0.25
+                reasons.append(
+                    f"Xác thực email thất bại ({', '.join(failed_auth)}) — nguy cơ giả mạo người gửi"
+                )
+            elif (
+                email_auth.get("spf") == "pass"
+                and email_auth.get("dkim") == "pass"
+                and email_auth.get("dmarc") == "pass"
+                and not in_email_bl
+                and not in_domain_bl
+                and not in_suspicious_db
+                and not embedded_bad_domains
+            ):
+                heuristic_boost -= 0.20
+                reasons.append(
+                    "Xác thực email từ header .eml hợp lệ (SPF=pass, DKIM=pass, DMARC=pass)"
+                )
+
+        if reply_to:
+            rt_email = extract_email(reply_to)
+            rt_domain = extract_domain(rt_email)
+            if rt_email and (
+                self.blacklist.is_blacklisted_email(rt_email)
+                or (rt_domain and rt_domain in self.suspicious_domains)
+            ):
+                heuristic_boost += 0.30
+                reasons.append(
+                    f"Địa chỉ Reply-To '{rt_email}' nằm trong danh sách đáng ngờ/blacklist"
+                )
+
+        risky_files = [
+            name
+            for name in (attachments or ())
+            if Path(name).suffix.lower() in _RISKY_ATTACHMENT_EXTS
+        ]
+        if risky_files:
+            heuristic_boost += 0.20
+            reasons.append(
+                f"Tệp đính kèm có rủi ro cao: {', '.join(risky_files[:3])}"
+            )
+
         if in_email_bl or in_domain_bl:
             risk_score = 1.0
         elif in_suspicious_db:
             risk_score = min(
-                1.0, max(0.80, 0.55 + 0.45 * content_prob + heuristic_boost)
+                1.0, max(0.80, 0.55 + 0.45 * content_prob + max(0.0, heuristic_boost))
             )
         elif (
             domain in SHARED_PUBLIC_PROVIDERS or domain in self.trusted_provider_domains
         ):
-            risk_score = min(
-                1.0, 0.85 * content_prob + 0.15 * dom_prob + heuristic_boost
+            risk_score = max(
+                0.0, min(1.0, 0.85 * content_prob + 0.15 * dom_prob + heuristic_boost)
             )
         else:
-            risk_score = min(
-                1.0, 0.40 * dom_prob + 0.60 * content_prob + heuristic_boost
+            risk_score = max(
+                0.0, min(1.0, 0.40 * dom_prob + 0.60 * content_prob + heuristic_boost)
             )
 
         is_spam = risk_score >= self.threshold

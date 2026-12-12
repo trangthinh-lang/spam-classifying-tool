@@ -119,6 +119,18 @@ def render_ui_html(
         "totalLabel": "Total" if is_en else "Tổng cộng",
         "spamLabel": "SPAM" if is_en else "Thư rác",
         "hamLabel": "Safe" if is_en else "An toàn",
+        "emlDropTitle": (
+            "Drop .eml / .mbox file(s) here or click to import"
+            if is_en
+            else "Kéo thả tệp .eml / .mbox vào đây hoặc bấm để chọn tệp"
+        ),
+        "emlDropSub": (
+            "Auto-extracts From, Subject, Body, Links, Attachments & SPF/DKIM/DMARC headers (supports multiple files)."
+            if is_en
+            else "Tự động trích xuất Người gửi, Tiêu đề, Nội dung, Liên kết, Đính kèm & SPF/DKIM/DMARC (hỗ trợ chọn nhiều tệp)."
+        ),
+        "emlParsing": "Reading email file(s)..." if is_en else "Đang đọc tệp email...",
+        "emlLoaded": "Imported from" if is_en else "Đã trích xuất từ",
     }
 
     layers_html = "".join(f"<li>{html.escape(item)}</li>" for item in t["layers"])
@@ -147,6 +159,8 @@ def render_ui_html(
             "totalLabel": t["totalLabel"],
             "spamLabel": t["spamLabel"],
             "hamLabel": t["hamLabel"],
+            "emlParsing": t["emlParsing"],
+            "emlLoaded": t["emlLoaded"],
             "colSender": t["colSender"],
             "colVerdict": t["colVerdict"],
             "colRisk": t["colRisk"],
@@ -406,6 +420,32 @@ def render_ui_html(
     .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }}
     .status-msg {{ font-size: 12.5px; color: var(--muted); min-height: 1.4em; margin: 6px 0 0; }}
     .status-msg.err {{ color: var(--spam); }}
+    .dropzone {{
+      border: 1.5px dashed var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }}
+    .dropzone:hover, .dropzone.dragover {{
+      border-color: var(--text);
+      background: var(--surface-2);
+    }}
+    .dropzone-title {{ font-size: 12.5px; font-weight: 700; }}
+    .dropzone-sub {{ font-size: 11.5px; color: var(--muted); margin-top: 2px; }}
+    .eml-meta {{
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 11px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 11.5px;
+    }}
     details {{ margin-top: 12px; }}
     summary {{ cursor: pointer; font-size: 12px; color: var(--muted); font-weight: 600; }}
     pre.raw {{
@@ -437,6 +477,12 @@ def render_ui_html(
       <div class="two-col">
         <div class="card">
           <h2>{html.escape(t['formTitle'])}</h2>
+          <div id="emlDropzone" class="dropzone" tabindex="0" role="button">
+            <div class="dropzone-title">{html.escape(t['emlDropTitle'])}</div>
+            <div class="dropzone-sub">{html.escape(t['emlDropSub'])}</div>
+            <input id="emlFileInput" type="file" accept=".eml,.mbox,.txt,message/rfc822" multiple hidden />
+          </div>
+          <div id="emlMetaBar" class="eml-meta"></div>
           <div class="chips">
             <span>{html.escape(t['sampleLabel'])}</span>
             <button type="button" class="chip" data-sample="spamVn">{html.escape(t['sampleSpamVn'])}</button>
@@ -595,17 +641,178 @@ def render_ui_html(
       btn.addEventListener('click', () => activateTab(btn.dataset.tab));
     }});
 
+    // EML / MBOX file extraction & analysis
+    let importedEmlMeta = null;
+    const emlDropzone = document.getElementById('emlDropzone');
+    const emlFileInput = document.getElementById('emlFileInput');
+    const emlMetaBar = document.getElementById('emlMetaBar');
+
+    function clearEmlMeta() {{
+      importedEmlMeta = null;
+      emlMetaBar.style.display = 'none';
+      emlMetaBar.replaceChildren();
+    }}
+
+    function renderEmlMeta(emailObj) {{
+      importedEmlMeta = {{
+        emailAuth: emailObj.auth || null,
+        replyTo: emailObj.reply_to || '',
+        attachments: emailObj.attachments || [],
+        links: emailObj.links || []
+      }};
+      emlMetaBar.replaceChildren();
+      emlMetaBar.style.display = 'flex';
+
+      const fileBadge = document.createElement('span');
+      fileBadge.className = 'badge neutral';
+      fileBadge.textContent = T.emlLoaded + ': ' + (emailObj.filename || 'email.eml');
+      emlMetaBar.appendChild(fileBadge);
+
+      const auth = emailObj.auth || {{}};
+      ['spf', 'dkim', 'dmarc'].forEach((k) => {{
+        if (!auth[k]) return;
+        const b = document.createElement('span');
+        const val = String(auth[k]).toLowerCase();
+        b.className = 'badge ' + (val === 'pass' ? 'ham' : (val === 'fail' || val === 'softfail' ? 'spam' : 'neutral'));
+        b.textContent = k.toUpperCase() + ': ' + val;
+        emlMetaBar.appendChild(b);
+      }});
+
+      if (emailObj.links && emailObj.links.length) {{
+        const lb = document.createElement('span');
+        lb.className = 'badge neutral';
+        lb.textContent = 'Links: ' + emailObj.links.length;
+        emlMetaBar.appendChild(lb);
+      }}
+      if (emailObj.attachments && emailObj.attachments.length) {{
+        const ab = document.createElement('span');
+        ab.className = 'badge neutral';
+        ab.textContent = 'Files: ' + emailObj.attachments.join(', ');
+        emlMetaBar.appendChild(ab);
+      }}
+    }}
+
+    function readFileAsBase64(file) {{
+      return new Promise((resolve, reject) => {{
+        const reader = new FileReader();
+        reader.onload = () => {{
+          const res = String(reader.result || '');
+          const idx = res.indexOf(',');
+          resolve(idx >= 0 ? res.slice(idx + 1) : res);
+        }};
+        reader.onerror = () => reject(new Error('Could not read file: ' + file.name));
+        reader.readAsDataURL(file);
+      }});
+    }}
+
+    async function handleEmlFiles(fileList) {{
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      const status = document.getElementById('analyzeStatus');
+      status.className = 'status-msg';
+      status.textContent = T.emlParsing;
+      const autoBl = document.getElementById('autoBlacklist').checked;
+      try {{
+        if (files.length === 1) {{
+          const b64 = await readFileAsBase64(files[0]);
+          const data = await apiFetch('classify-eml', {{
+            method: 'POST',
+            headers: {{ 'Content-Type': 'application/json' }},
+            body: JSON.stringify({{
+              content: b64,
+              encoding: 'base64',
+              filename: files[0].name,
+              autoBlacklist: autoBl
+            }})
+          }});
+          if (data.total === 1 && data.items && data.items.length === 1) {{
+            const entry = data.items[0];
+            document.getElementById('sender').value = entry.email.sender || '';
+            document.getElementById('subject').value = entry.email.subject || '';
+            document.getElementById('body').value = entry.email.body || '';
+            renderEmlMeta(entry.email);
+            renderSingleResult(entry.classification);
+            saveHistoryEntry({{
+              sender: entry.email.sender || '',
+              subject: entry.email.subject || '',
+              body: entry.email.body || ''
+            }}, entry.classification);
+            if (entry.classification.is_spam && autoBl) blLoaded = false;
+            status.textContent = '';
+          }} else {{
+            const batchItems = (data.items || []).map((it) => it.classification);
+            status.textContent = '';
+            activateTab('batch');
+            renderBatchResult({{
+              total: data.total,
+              spamCount: data.spamCount,
+              hamCount: data.hamCount,
+              items: batchItems
+            }});
+          }}
+        }} else {{
+          const allItems = [];
+          for (const file of files) {{
+            const b64 = await readFileAsBase64(file);
+            const data = await apiFetch('classify-eml', {{
+              method: 'POST',
+              headers: {{ 'Content-Type': 'application/json' }},
+              body: JSON.stringify({{
+                content: b64,
+                encoding: 'base64',
+                filename: file.name,
+                autoBlacklist: autoBl
+              }})
+            }});
+            (data.items || []).forEach((it) => allItems.push(it.classification));
+          }}
+          const spamCount = allItems.filter((it) => it.is_spam).length;
+          status.textContent = '';
+          activateTab('batch');
+          renderBatchResult({{
+            total: allItems.length,
+            spamCount,
+            hamCount: allItems.length - spamCount,
+            items: allItems
+          }});
+        }}
+      }} catch (err) {{
+        status.className = 'status-msg err';
+        status.textContent = err.message;
+      }} finally {{
+        emlFileInput.value = '';
+      }}
+    }}
+
+    emlDropzone.addEventListener('click', () => emlFileInput.click());
+    emlDropzone.addEventListener('keydown', (e) => {{
+      if (e.key === 'Enter' || e.key === ' ') {{ e.preventDefault(); emlFileInput.click(); }}
+    }});
+    emlFileInput.addEventListener('change', (e) => handleEmlFiles(e.target.files));
+    emlDropzone.addEventListener('dragover', (e) => {{
+      e.preventDefault();
+      emlDropzone.classList.add('dragover');
+    }});
+    emlDropzone.addEventListener('dragleave', () => emlDropzone.classList.remove('dragover'));
+    emlDropzone.addEventListener('drop', (e) => {{
+      e.preventDefault();
+      emlDropzone.classList.remove('dragover');
+      handleEmlFiles(e.dataTransfer && e.dataTransfer.files);
+    }});
+
     // Quick samples
     document.querySelectorAll('.chip[data-sample]').forEach((chip) => {{
       chip.addEventListener('click', () => {{
         const s = CFG.samples[chip.dataset.sample];
         if (!s) return;
+        clearEmlMeta();
         document.getElementById('sender').value = s.sender;
         document.getElementById('subject').value = s.subject;
         document.getElementById('body').value = s.body;
       }});
     }});
     document.getElementById('clearFormBtn').addEventListener('click', () => {{
+      clearEmlMeta();
       document.getElementById('sender').value = '';
       document.getElementById('subject').value = '';
       document.getElementById('body').value = '';
@@ -833,12 +1040,12 @@ def render_ui_html(
       ev.preventDefault();
       const btn = document.getElementById('analyzeBtn');
       const status = document.getElementById('analyzeStatus');
-      const input = {{
+      const input = Object.assign({{
         sender: document.getElementById('sender').value,
         subject: document.getElementById('subject').value,
         body: document.getElementById('body').value,
         autoBlacklist: document.getElementById('autoBlacklist').checked
-      }};
+      }}, importedEmlMeta || {{}});
       btn.disabled = true;
       status.className = 'status-msg';
       status.textContent = T.analyzing;

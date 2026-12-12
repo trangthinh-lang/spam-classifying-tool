@@ -66,6 +66,8 @@ Các lệnh CLI:
 python code.py train
 python code.py demo
 python code.py check --sender "promo@0-mail.com" --subject "Trúng thưởng" --body "Nhận quà ngay"
+python code.py parse-eml path/to/email.eml --json
+python code.py check-eml path/to/email.eml path/to/folder_of_emls/
 python code.py blacklist list
 python code.py interactive
 ```
@@ -79,6 +81,8 @@ python code.py interactive
 | `GET` | `/`, `/ui`, `/ui/` | Giao diện phân loại thư rác (Sáng/Tối theo `VIETOPS_THEME_CHANGE`, song ngữ VI/EN) |
 | `GET` | `/ui/api/session` | Thông tin phiên người dùng từ VietOps Embed Proxy |
 | `POST` | `/ui/api/classify` | Phân loại 1 thư và tự động cập nhật blacklist |
+| `POST` | `/ui/api/parse-eml` | Trích xuất email từ tệp `.eml` / `.mbox` (JSON base64/text hoặc raw `message/rfc822`) |
+| `POST` | `/ui/api/classify-eml` | Trích xuất và phân loại trực tiếp tệp `.eml` / `.mbox` (tận dụng header SPF/DKIM/DMARC & đính kèm) |
 | `POST` | `/ui/api/batch` | Phân loại hàng loạt hoặc chạy 5 mẫu song ngữ (`{"demo": true}`) |
 | `GET` | `/ui/api/stats` | Thống kê độ chính xác mô hình ML, CSDL miền đáng ngờ và blacklist |
 | `GET`/`POST`/`DELETE` | `/ui/api/blacklist` | Tra cứu, thêm và gỡ email/tên miền khỏi blacklist |

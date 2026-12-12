@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from http.server import ThreadingHTTPServer
+import base64
 import json
 import os
 from pathlib import Path
@@ -351,6 +352,123 @@ class SpamClassifierServiceTests(unittest.IsolatedAsyncioTestCase):
         )
         self.assertEqual(status, 200)
         self.assertTrue(json.loads(body)["data"]["removed"])
+
+    async def test_eml_and_mbox_parse_and_classify_endpoints(self) -> None:
+        # Realistic RFC 5322 / MIME UTF-8 base64 .eml (matching Gmail/UIT export format)
+        plain_b64 = base64.b64encode(
+            "Kính gửi bạn, mời tham gia khảo sát tại https://tirc.twaea.org.tw/vn-survey2026/".encode(
+                "utf-8"
+            )
+        ).decode("ascii")
+        legit_eml = (
+            "Authentication-Results: mx.google.com;\r\n"
+            "       dkim=pass header.i=@uit.edu.vn;\r\n"
+            "       spf=pass smtp.mailfrom=smtp40@uit.edu.vn;\r\n"
+            "       dmarc=pass header.from=uit.edu.vn\r\n"
+            "From: =?utf-8?b?SOG7hyB0aOG7kW5n?= UMS-UIT <no-reply@uit.edu.vn>\r\n"
+            "To: student@gm.uit.edu.vn\r\n"
+            "Subject: =?utf-8?b?TeG7nWkgdGhhbSBnaWEga2jhuqNvIHPDoXQ=?=\r\n"
+            "Date: Thu, 10 Dec 2026 03:05:22 -0000\r\n"
+            "MIME-Version: 1.0\r\n"
+            'Content-Type: multipart/alternative; boundary="bnd1"\r\n'
+            "\r\n"
+            "--bnd1\r\n"
+            'Content-Type: text/plain; charset="utf-8"\r\n'
+            "Content-Transfer-Encoding: base64\r\n"
+            "\r\n"
+            f"{plain_b64}\r\n"
+            "--bnd1--\r\n"
+        ).encode("utf-8")
+
+        # 1. Parse via JSON base64
+        status, _, body = await _call_asgi(
+            self.app,
+            "POST",
+            "/ui/api/parse-eml",
+            body=json.dumps(
+                {
+                    "content": base64.b64encode(legit_eml).decode("ascii"),
+                    "encoding": "base64",
+                    "filename": "uit_survey.eml",
+                }
+            ).encode("utf-8"),
+        )
+        self.assertEqual(status, 200)
+        parsed = json.loads(body)["data"]
+        self.assertEqual(parsed["count"], 1)
+        em = parsed["emails"][0]
+        self.assertEqual(em["sender"], "no-reply@uit.edu.vn")
+        self.assertEqual(em["subject"], "Mời tham gia khảo sát")
+        self.assertEqual(em["auth"]["spf"], "pass")
+        self.assertEqual(em["auth"]["dkim"], "pass")
+        self.assertEqual(em["auth"]["dmarc"], "pass")
+        self.assertIn("https://tirc.twaea.org.tw/vn-survey2026/", em["links"])
+
+        # 2. Classify via raw message/rfc822 upload -> legitimate UIT email is HAM
+        status, _, body = await _call_asgi(
+            self.app,
+            "POST",
+            "/api/classify-eml",
+            query_string="filename=uit_survey.eml&autoBlacklist=false",
+            headers={"content-type": "message/rfc822"},
+            body=legit_eml,
+        )
+        self.assertEqual(status, 200)
+        cls_out = json.loads(body)["data"]
+        self.assertEqual(cls_out["total"], 1)
+        self.assertFalse(cls_out["items"][0]["classification"]["is_spam"])
+
+        # 3. Spoofed phishing .eml with SPF/DMARC fail + .zip attachment -> SPAM
+        phish_eml = (
+            "Authentication-Results: mx.example.com; spf=fail; dmarc=fail\r\n"
+            "From: Billing <alert@free-crypto-bonus.xyz>\r\n"
+            "Subject: URGENT: Unpaid Invoice\r\n"
+            "MIME-Version: 1.0\r\n"
+            'Content-Type: multipart/mixed; boundary="phish1"\r\n'
+            "\r\n"
+            "--phish1\r\n"
+            'Content-Type: text/plain; charset="utf-8"\r\n'
+            "\r\n"
+            "Your account is suspended. Click here immediately to verify your password.\r\n"
+            "--phish1\r\n"
+            'Content-Type: application/zip; name="urgent_invoice.zip"\r\n'
+            'Content-Disposition: attachment; filename="urgent_invoice.zip"\r\n'
+            "\r\n"
+            "PK\x03\x04\r\n"
+            "--phish1--\r\n"
+        ).encode("utf-8")
+        status, _, body = await _call_asgi(
+            self.app,
+            "POST",
+            "/ui/api/classify-eml",
+            headers={"content-type": "message/rfc822"},
+            body=phish_eml,
+        )
+        self.assertEqual(status, 200)
+        phish_res = json.loads(body)["data"]["items"][0]
+        self.assertTrue(phish_res["classification"]["is_spam"])
+        self.assertIn("urgent_invoice.zip", phish_res["email"]["attachments"])
+
+        # 4. MBOX with 2 messages -> parses & classifies both
+        mbox_bytes = (
+            b"From sender1@uit.edu.vn Thu Dec 10 03:05:22 2026\r\n"
+            + legit_eml
+            + b"\r\nFrom scam@bad.xyz Thu Dec 10 04:00:00 2026\r\n"
+            + phish_eml
+        )
+        status, _, body = await _call_asgi(
+            self.app,
+            "POST",
+            "/ui/api/classify-eml",
+            query_string="filename=inbox.mbox&autoBlacklist=false",
+            headers={"content-type": "application/octet-stream"},
+            body=mbox_bytes,
+        )
+        self.assertEqual(status, 200)
+        mbox_data = json.loads(body)["data"]
+        self.assertEqual(mbox_data["total"], 2)
+        self.assertEqual(mbox_data["spamCount"], 1)
+        self.assertEqual(mbox_data["hamCount"], 1)
 
     async def test_ui_page_is_frameless_and_syncs_theme_with_hub(self) -> None:
         with patch.dict(os.environ, {"VIETOPS_SHARED_SECRET": self.secret}):
