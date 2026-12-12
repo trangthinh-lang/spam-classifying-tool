@@ -27,6 +27,7 @@ from core import (
     DatasetLoader,
     ParsedEmail,
     SpamClassifier,
+    extract_messages_from_paths,
     parse_email_files,
 )
 from service.config import HOST, PORT
@@ -178,6 +179,20 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_check_eml.add_argument("--json", action="store_true", help="Xuất kết quả dạng JSON")
 
+    p_check_file = sub.add_parser(
+        "check-file",
+        help="Quét SPAM trong mọi file tải lên (.eml, .mbox, .csv, .xlsx, .docx, .json, .txt, .html, .zip)",
+    )
+    p_check_file.add_argument(
+        "paths", nargs="+", type=Path, help="Đường dẫn file hoặc thư mục cần quét"
+    )
+    p_check_file.add_argument(
+        "--no-blacklist",
+        action="store_true",
+        help="Chỉ kiểm tra, không ghi blacklist",
+    )
+    p_check_file.add_argument("--json", action="store_true", help="Xuất kết quả dạng JSON")
+
     sub.add_parser("demo", help="Chạy thử với bộ tin nhắn mẫu Việt - Anh")
     sub.add_parser("interactive", help="Chế độ nhập liệu tương tác")
 
@@ -247,8 +262,12 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"    Nội dung  :\n{preview}")
         return 0
 
-    if args.command == "check-eml":
-        parsed_emails = parse_email_files(args.paths)
+    if args.command in ("check-eml", "check-file"):
+        parsed_emails = (
+            parse_email_files(args.paths)
+            if args.command == "check-eml"
+            else extract_messages_from_paths(args.paths)
+        )
         outputs = []
         for em in parsed_emails:
             res = clf.classify(

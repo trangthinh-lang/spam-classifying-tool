@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from http.server import ThreadingHTTPServer
 import base64
+import io
 import json
 import os
 from pathlib import Path
@@ -14,6 +15,7 @@ from typing import Any
 import unittest
 from unittest.mock import patch
 import urllib.request
+import zipfile
 
 from api.index import app as vercel_app
 from core import BlacklistManager, MODEL_PATH, SpamClassifier
@@ -469,6 +471,183 @@ class SpamClassifierServiceTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(mbox_data["total"], 2)
         self.assertEqual(mbox_data["spamCount"], 1)
         self.assertEqual(mbox_data["hamCount"], 1)
+
+    async def test_universal_classify_file_formats_csv_json_txt_html_docx_xlsx_zip(
+        self,
+    ) -> None:
+        # 1. CSV with Vietnamese/English messages
+        csv_bytes = (
+            "sender,subject,body\n"
+            "promo@0-mail.com,Trúng thưởng 500 triệu!,Nhấn vào http://0-mail.com/claim nhận quà ngay!\n"
+            "minh.nguyen@gmail.com,Lịch họp tuần,Chào anh em gửi báo cáo tiến độ tuần này ạ.\n"
+        ).encode("utf-8")
+        status, _, body = await _call_asgi(
+            self.app,
+            "POST",
+            "/ui/api/classify-file",
+            body=json.dumps(
+                {
+                    "content": base64.b64encode(csv_bytes).decode("ascii"),
+                    "encoding": "base64",
+                    "filename": "messages.csv",
+                    "autoBlacklist": False,
+                }
+            ).encode("utf-8"),
+        )
+        self.assertEqual(status, 200)
+        csv_data = json.loads(body)["data"]
+        self.assertEqual(csv_data["fileType"], "csv")
+        self.assertEqual(csv_data["total"], 2)
+        self.assertEqual(csv_data["spamCount"], 1)
+        self.assertEqual(csv_data["hamCount"], 1)
+
+        # 2. JSON array of messages
+        json_bytes = json.dumps(
+            [
+                {
+                    "email": "scammer@free-crypto-bonus.xyz",
+                    "title": "URGENT: Account Suspended",
+                    "text": "Verify your password and PIN immediately.",
+                },
+                {
+                    "email": "sarah.chen@outlook.com",
+                    "title": "Architecture Review",
+                    "text": "Hi team, please review the quarterly report before Tuesday.",
+                },
+            ]
+        ).encode("utf-8")
+        status, _, body = await _call_asgi(
+            self.app,
+            "POST",
+            "/api/classify-file",
+            query_string="filename=export.json&autoBlacklist=false",
+            headers={"content-type": "application/octet-stream"},
+            body=json_bytes,
+        )
+        self.assertEqual(status, 200)
+        j_data = json.loads(body)["data"]
+        self.assertEqual(j_data["fileType"], "json")
+        self.assertEqual(j_data["total"], 2)
+        self.assertEqual(j_data["spamCount"], 1)
+
+        # 3. Pipe-delimited TXT
+        txt_bytes = (
+            "winner@0-mail.com | Lottery Prize | Claim your 1,000,000 USD cash prize now!\n"
+            "linh@gmail.com | Họp nhóm | Chiều nay 14h họp trên Google Meet nhé.\n"
+        ).encode("utf-8")
+        status, _, body = await _call_asgi(
+            self.app,
+            "POST",
+            "/ui/api/classify-file",
+            query_string="filename=chat.txt&autoBlacklist=false",
+            headers={"content-type": "text/plain"},
+            body=txt_bytes,
+        )
+        self.assertEqual(status, 200)
+        t_data = json.loads(body)["data"]
+        self.assertEqual(t_data["total"], 2)
+        self.assertEqual(t_data["spamCount"], 1)
+
+        # 4. HTML file with phishing link
+        html_bytes = (
+            "<html><head><title>URGENT Verify Account</title></head>"
+            '<body><p>Your account is suspended. <a href="http://0-mail.com/verify">Click here</a> immediately!</p></body></html>'
+        ).encode("utf-8")
+        status, _, body = await _call_asgi(
+            self.app,
+            "POST",
+            "/ui/api/classify-file",
+            query_string="filename=alert.html&autoBlacklist=false",
+            headers={"content-type": "text/html"},
+            body=html_bytes,
+        )
+        self.assertEqual(status, 200)
+        h_data = json.loads(body)["data"]
+        self.assertEqual(h_data["fileType"], "html")
+        self.assertTrue(h_data["items"][0]["classification"]["is_spam"])
+
+        # 5. DOCX (minimal valid OOXML document)
+        docx_buf = io.BytesIO()
+        with zipfile.ZipFile(docx_buf, "w") as zf:
+            zf.writestr(
+                "word/document.xml",
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                "<w:body>"
+                "<w:p><w:r><w:t>Chúc mừng bạn đã trúng thưởng 500 triệu đồng! Nhấn vào http://0-mail.com/claim ngay.</w:t></w:r></w:p>"
+                "</w:body></w:document>",
+            )
+        status, _, body = await _call_asgi(
+            self.app,
+            "POST",
+            "/ui/api/classify-file",
+            query_string="filename=notice.docx&autoBlacklist=false",
+            headers={"content-type": "application/octet-stream"},
+            body=docx_buf.getvalue(),
+        )
+        self.assertEqual(status, 200)
+        d_data = json.loads(body)["data"]
+        self.assertEqual(d_data["fileType"], "docx")
+        self.assertTrue(d_data["items"][0]["classification"]["is_spam"])
+
+        # 6. XLSX (minimal valid OOXML workbook with 2 rows)
+        xlsx_buf = io.BytesIO()
+        with zipfile.ZipFile(xlsx_buf, "w") as zf:
+            zf.writestr(
+                "xl/sharedStrings.xml",
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+                "<si><t>sender</t></si><si><t>body</t></si>"
+                "<si><t>scam@0-mail.com</t></si>"
+                "<si><t>URGENT: Click here to claim your lottery cash prize!</t></si>"
+                "<si><t>nam@gmail.com</t></si>"
+                "<si><t>Cảm ơn bạn đã hỗ trợ xử lý lỗi đăng nhập sáng nay.</t></si>"
+                "</sst>",
+            )
+            zf.writestr(
+                "xl/worksheets/sheet1.xml",
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+                "<sheetData>"
+                '<row r="1"><c r="A1" t="s"><v>0</v></c><c r="B1" t="s"><v>1</v></c></row>'
+                '<row r="2"><c r="A2" t="s"><v>2</v></c><c r="B2" t="s"><v>3</v></c></row>'
+                '<row r="3"><c r="A3" t="s"><v>4</v></c><c r="B3" t="s"><v>5</v></c></row>'
+                "</sheetData></worksheet>",
+            )
+        status, _, body = await _call_asgi(
+            self.app,
+            "POST",
+            "/ui/api/classify-file",
+            query_string="filename=inbox.xlsx&autoBlacklist=false",
+            headers={"content-type": "application/octet-stream"},
+            body=xlsx_buf.getvalue(),
+        )
+        self.assertEqual(status, 200)
+        x_data = json.loads(body)["data"]
+        self.assertEqual(x_data["fileType"], "xlsx")
+        self.assertEqual(x_data["total"], 2)
+        self.assertEqual(x_data["spamCount"], 1)
+        self.assertEqual(x_data["hamCount"], 1)
+
+        # 7. ZIP archive containing both CSV and HTML
+        zip_buf = io.BytesIO()
+        with zipfile.ZipFile(zip_buf, "w") as zf:
+            zf.writestr("a.csv", csv_bytes)
+            zf.writestr("b.html", html_bytes)
+        status, _, body = await _call_asgi(
+            self.app,
+            "POST",
+            "/ui/api/classify-file",
+            query_string="filename=bundle.zip&autoBlacklist=false",
+            headers={"content-type": "application/zip"},
+            body=zip_buf.getvalue(),
+        )
+        self.assertEqual(status, 200)
+        z_data = json.loads(body)["data"]
+        self.assertEqual(z_data["fileType"], "zip")
+        self.assertEqual(z_data["total"], 3)
+        self.assertEqual(z_data["spamCount"], 2)
+        self.assertEqual(z_data["hamCount"], 1)
 
     async def test_ui_page_is_frameless_and_syncs_theme_with_hub(self) -> None:
         with patch.dict(os.environ, {"VIETOPS_SHARED_SECRET": self.secret}):

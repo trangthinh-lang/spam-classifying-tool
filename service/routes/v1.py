@@ -77,6 +77,23 @@ def _summarize(action: str, output: Any, lang: str) -> str:
             if is_en
             else f"Đã phân tích {total} tệp email ({spam_count} thư rác)."
         )
+    if action == "parse_file" and isinstance(output, dict):
+        count = output.get("count", 0)
+        ftype = output.get("fileType", "file")
+        return (
+            f"Extracted {count} message(s) from {ftype} file."
+            if is_en
+            else f"Đã trích xuất {count} tin nhắn từ tệp {ftype}."
+        )
+    if action == "classify_file" and isinstance(output, dict):
+        total = output.get("total", 0)
+        spam_count = output.get("spamCount", 0)
+        ftype = output.get("fileType", "file")
+        return (
+            f"Scanned {total} message(s) from {ftype} ({spam_count} SPAM)."
+            if is_en
+            else f"Đã quét {total} tin nhắn từ tệp {ftype} ({spam_count} SPAM)."
+        )
     if action == "stats":
         return (
             "Retrieved ML model and blacklist statistics."
@@ -180,6 +197,41 @@ async def execute_action(ctx: RequestContext) -> None:
                 auto_blacklist=bool(input_data.get("autoBlacklist", True)),
             )
             canonical = "classify_eml"
+        elif action == "parse_file":
+            raw_content = (
+                input_data.get("content")
+                or input_data.get("base64")
+                or input_data.get("file")
+                or ""
+            )
+            enc = str(
+                input_data.get("encoding")
+                or ("base64" if input_data.get("base64") else "utf-8")
+            )
+            output = svc.parse_file(
+                str(raw_content),
+                filename=str(input_data.get("filename", "")),
+                encoding=enc,
+            )
+            canonical = "parse_file"
+        elif action == "classify_file":
+            raw_content = (
+                input_data.get("content")
+                or input_data.get("base64")
+                or input_data.get("file")
+                or ""
+            )
+            enc = str(
+                input_data.get("encoding")
+                or ("base64" if input_data.get("base64") else "utf-8")
+            )
+            output = svc.classify_file(
+                str(raw_content),
+                filename=str(input_data.get("filename", "")),
+                encoding=enc,
+                auto_blacklist=bool(input_data.get("autoBlacklist", True)),
+            )
+            canonical = "classify_file"
         elif action == "blacklist_list":
             output = svc.list_blacklist(
                 kind=str(input_data.get("kind", "all")),

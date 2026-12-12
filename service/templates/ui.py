@@ -120,17 +120,22 @@ def render_ui_html(
         "spamLabel": "SPAM" if is_en else "Thư rác",
         "hamLabel": "Safe" if is_en else "An toàn",
         "emlDropTitle": (
-            "Drop .eml / .mbox file(s) here or click to import"
+            "Drop files here or click to scan for SPAM"
             if is_en
-            else "Kéo thả tệp .eml / .mbox vào đây hoặc bấm để chọn tệp"
+            else "Kéo thả tệp vào đây hoặc bấm để tải tệp quét SPAM"
         ),
         "emlDropSub": (
-            "Auto-extracts From, Subject, Body, Links, Attachments & SPF/DKIM/DMARC headers (supports multiple files)."
+            "Supports .eml, .mbox, .csv, .tsv, .xlsx, .docx, .json, .jsonl, .txt, .html, .zip (single or multiple files)."
             if is_en
-            else "Tự động trích xuất Người gửi, Tiêu đề, Nội dung, Liên kết, Đính kèm & SPF/DKIM/DMARC (hỗ trợ chọn nhiều tệp)."
+            else "Hỗ trợ .eml, .mbox, .csv, .tsv, .xlsx, .docx, .json, .jsonl, .txt, .html, .zip (chọn 1 hoặc nhiều tệp)."
         ),
-        "emlParsing": "Reading email file(s)..." if is_en else "Đang đọc tệp email...",
+        "emlParsing": "Scanning uploaded file(s)..." if is_en else "Đang đọc và phân tích tệp tải lên...",
         "emlLoaded": "Imported from" if is_en else "Đã trích xuất từ",
+        "uploadBatchBtn": "Upload File(s) to Scan" if is_en else "Tải tệp lên quét SPAM",
+        "filterAll": "All" if is_en else "Tất cả",
+        "filterSpam": "SPAM only" if is_en else "Chỉ SPAM",
+        "filterHam": "Safe only" if is_en else "Chỉ An toàn",
+        "colPreview": "Source / Preview" if is_en else "Nguồn / Nội dung",
     }
 
     layers_html = "".join(f"<li>{html.escape(item)}</li>" for item in t["layers"])
@@ -161,6 +166,7 @@ def render_ui_html(
             "hamLabel": t["hamLabel"],
             "emlParsing": t["emlParsing"],
             "emlLoaded": t["emlLoaded"],
+            "colPreview": t["colPreview"],
             "colSender": t["colSender"],
             "colVerdict": t["colVerdict"],
             "colRisk": t["colRisk"],
@@ -480,7 +486,7 @@ def render_ui_html(
           <div id="emlDropzone" class="dropzone" tabindex="0" role="button">
             <div class="dropzone-title">{html.escape(t['emlDropTitle'])}</div>
             <div class="dropzone-sub">{html.escape(t['emlDropSub'])}</div>
-            <input id="emlFileInput" type="file" accept=".eml,.mbox,.txt,message/rfc822" multiple hidden />
+            <input id="emlFileInput" type="file" accept=".eml,.mbox,.csv,.tsv,.xlsx,.docx,.json,.jsonl,.ndjson,.txt,.log,.md,.html,.htm,.zip,message/rfc822" multiple hidden />
           </div>
           <div id="emlMetaBar" class="eml-meta"></div>
           <div class="chips">
@@ -533,10 +539,16 @@ def render_ui_html(
         <textarea id="batchInput" placeholder="promo-alert@0-mail.com | Trúng thưởng 500 triệu | Nhấn vào http://0-mail.com/claim ngay&#10;minh.nguyen@gmail.com | Lịch họp tuần | 14h chiều nay nhóm mình họp review nhé"></textarea>
         <div class="btn-row" style="margin-bottom:12px;">
           <button type="button" class="primary" id="runBatchBtn">{html.escape(t['batchBtn'])}</button>
+          <button type="button" class="secondary" id="uploadBatchBtn">{html.escape(t['uploadBatchBtn'])}</button>
           <button type="button" class="secondary" id="runDemoBtn">{html.escape(t['demoBtn'])}</button>
         </div>
         <p class="status-msg" id="batchStatus"></p>
         <div id="batchSummary" class="kpi-grid" style="display:none;margin-top:12px;"></div>
+        <div id="batchFilterBar" class="chips" style="display:none;margin-bottom:10px;">
+          <button type="button" class="chip batch-filter" data-filter="all">{html.escape(t['filterAll'])}</button>
+          <button type="button" class="chip batch-filter" data-filter="spam">{html.escape(t['filterSpam'])}</button>
+          <button type="button" class="chip batch-filter" data-filter="ham">{html.escape(t['filterHam'])}</button>
+        </div>
         <div id="batchTableWrap" class="table-wrap" style="display:none;"></div>
       </div>
     </section>
@@ -709,13 +721,16 @@ def render_ui_html(
       const files = Array.from(fileList || []);
       if (!files.length) return;
       const status = document.getElementById('analyzeStatus');
+      const batchStatus = document.getElementById('batchStatus');
       status.className = 'status-msg';
       status.textContent = T.emlParsing;
+      batchStatus.className = 'status-msg';
+      batchStatus.textContent = T.emlParsing;
       const autoBl = document.getElementById('autoBlacklist').checked;
       try {{
         if (files.length === 1) {{
           const b64 = await readFileAsBase64(files[0]);
-          const data = await apiFetch('classify-eml', {{
+          const data = await apiFetch('classify-file', {{
             method: 'POST',
             headers: {{ 'Content-Type': 'application/json' }},
             body: JSON.stringify({{
@@ -739,9 +754,15 @@ def render_ui_html(
             }}, entry.classification);
             if (entry.classification.is_spam && autoBl) blLoaded = false;
             status.textContent = '';
+            batchStatus.textContent = '';
+            activateTab('analyze');
           }} else {{
-            const batchItems = (data.items || []).map((it) => it.classification);
+            const batchItems = (data.items || []).map((it) => Object.assign({{}}, it.classification, {{
+              _source: (it.email && it.email.filename) || files[0].name,
+              _preview: ((it.email && it.email.subject) || (it.email && it.email.body) || '').slice(0, 120)
+            }}));
             status.textContent = '';
+            batchStatus.textContent = '';
             activateTab('batch');
             renderBatchResult({{
               total: data.total,
@@ -754,7 +775,7 @@ def render_ui_html(
           const allItems = [];
           for (const file of files) {{
             const b64 = await readFileAsBase64(file);
-            const data = await apiFetch('classify-eml', {{
+            const data = await apiFetch('classify-file', {{
               method: 'POST',
               headers: {{ 'Content-Type': 'application/json' }},
               body: JSON.stringify({{
@@ -764,10 +785,14 @@ def render_ui_html(
                 autoBlacklist: autoBl
               }})
             }});
-            (data.items || []).forEach((it) => allItems.push(it.classification));
+            (data.items || []).forEach((it) => allItems.push(Object.assign({{}}, it.classification, {{
+              _source: (it.email && it.email.filename) || file.name,
+              _preview: ((it.email && it.email.subject) || (it.email && it.email.body) || '').slice(0, 120)
+            }})));
           }}
           const spamCount = allItems.filter((it) => it.is_spam).length;
           status.textContent = '';
+          batchStatus.textContent = '';
           activateTab('batch');
           renderBatchResult({{
             total: allItems.length,
@@ -779,10 +804,14 @@ def render_ui_html(
       }} catch (err) {{
         status.className = 'status-msg err';
         status.textContent = err.message;
+        batchStatus.className = 'status-msg err';
+        batchStatus.textContent = err.message;
       }} finally {{
         emlFileInput.value = '';
       }}
     }}
+
+    document.getElementById('uploadBatchBtn').addEventListener('click', () => emlFileInput.click());
 
     emlDropzone.addEventListener('click', () => emlFileInput.click());
     emlDropzone.addEventListener('keydown', (e) => {{
@@ -1068,11 +1097,21 @@ def render_ui_html(
     }});
 
     // Batch screening
-    function renderBatchResult(data) {{
+    let lastBatchData = null;
+    let activeBatchFilter = 'all';
+
+    function renderBatchResult(data, filterMode = 'all') {{
+      lastBatchData = data;
+      activeBatchFilter = filterMode;
       const sum = document.getElementById('batchSummary');
+      const filterBar = document.getElementById('batchFilterBar');
       const wrap = document.getElementById('batchTableWrap');
       sum.style.display = 'grid';
+      filterBar.style.display = 'flex';
       wrap.style.display = 'block';
+      document.querySelectorAll('.batch-filter').forEach((btn) => {{
+        btn.style.borderColor = btn.dataset.filter === filterMode ? 'var(--text)' : 'var(--border)';
+      }});
       sum.replaceChildren();
       [
         [T.totalLabel, data.total],
@@ -1091,22 +1130,30 @@ def render_ui_html(
         sum.appendChild(k);
       }});
 
+      const filtered = (data.items || []).filter((it) => {{
+        if (filterMode === 'spam') return !!it.is_spam;
+        if (filterMode === 'ham') return !it.is_spam;
+        return true;
+      }});
+
       wrap.replaceChildren();
       const table = document.createElement('table');
       const thead = document.createElement('thead');
       const hr = document.createElement('tr');
-      [T.colSender, T.colVerdict, T.colRisk, T.colReason].forEach((c) => {{
+      [T.colSender, T.colPreview, T.colVerdict, T.colRisk, T.colReason].forEach((c) => {{
         const th = document.createElement('th');
         th.textContent = c;
         hr.appendChild(th);
       }});
       thead.appendChild(hr);
       const tbody = document.createElement('tbody');
-      (data.items || []).forEach((it) => {{
+      filtered.forEach((it) => {{
         const tr = document.createElement('tr');
         const tdS = document.createElement('td');
         tdS.className = 'mono';
         tdS.textContent = it.sender || '(no sender)';
+        const tdP = document.createElement('td');
+        tdP.textContent = [it._source, it._preview].filter(Boolean).join(' — ') || '—';
         const tdV = document.createElement('td');
         const badge = document.createElement('span');
         badge.className = 'badge ' + (it.is_spam ? 'spam' : 'ham');
@@ -1116,12 +1163,18 @@ def render_ui_html(
         tdR.textContent = pct(it.risk_score);
         const tdReason = document.createElement('td');
         tdReason.textContent = (it.reasons || []).join(' · ');
-        tr.append(tdS, tdV, tdR, tdReason);
+        tr.append(tdS, tdP, tdV, tdR, tdReason);
         tbody.appendChild(tr);
       }});
       table.append(thead, tbody);
       wrap.appendChild(table);
     }}
+
+    document.querySelectorAll('.batch-filter').forEach((btn) => {{
+      btn.addEventListener('click', () => {{
+        if (lastBatchData) renderBatchResult(lastBatchData, btn.dataset.filter);
+      }});
+    }});
 
     document.getElementById('runBatchBtn').addEventListener('click', async () => {{
       const status = document.getElementById('batchStatus');

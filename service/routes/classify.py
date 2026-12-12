@@ -110,6 +110,39 @@ async def classify_eml_file(ctx: RequestContext) -> None:
         await ctx.send_json(400, {"ok": False, "error": str(exc)})
 
 
+@router.post("/parse-file", alias="ui-parse-file")
+async def parse_uploaded_file(ctx: RequestContext) -> None:
+    parsed_req = await _extract_eml_request(ctx)
+    if parsed_req is None:
+        return
+    raw, filename, encoding, _ = parsed_req
+    try:
+        data = get_spam_service().parse_file(
+            raw, filename=filename, encoding=encoding
+        )
+        await ctx.send_json(200, {"ok": True, "data": data})
+    except Exception as exc:
+        await ctx.send_json(400, {"ok": False, "error": str(exc)})
+
+
+@router.post("/classify-file", alias="ui-classify-file")
+async def classify_uploaded_file(ctx: RequestContext) -> None:
+    parsed_req = await _extract_eml_request(ctx)
+    if parsed_req is None:
+        return
+    raw, filename, encoding, auto_bl = parsed_req
+    try:
+        data = get_spam_service().classify_file(
+            raw,
+            filename=filename,
+            encoding=encoding,
+            auto_blacklist=auto_bl,
+        )
+        await ctx.send_json(200, {"ok": True, "data": data})
+    except Exception as exc:
+        await ctx.send_json(400, {"ok": False, "error": str(exc)})
+
+
 @router.post("/batch", alias="ui-batch")
 async def batch_classify(ctx: RequestContext) -> None:
     body = await ctx.read_json()

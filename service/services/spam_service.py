@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any
 
 from core.constants import DEMO_SAMPLES
 from core.eml_parser import parse_email_payload
+from core.file_extractor import extract_messages_from_file
 
 if TYPE_CHECKING:
     from core.classifier import SpamClassifier
@@ -119,6 +120,71 @@ class SpamGuardService:
             "total": len(items),
             "spamCount": spam_count,
             "hamCount": len(items) - spam_count,
+            "items": items,
+        }
+
+    def parse_file(
+        self,
+        raw: bytes | str,
+        *,
+        filename: str = "",
+        encoding: str = "utf-8",
+        max_messages: int = 100,
+    ) -> dict[str, Any]:
+        parsed_list, file_type = extract_messages_from_file(
+            raw, filename=filename, encoding=encoding, max_messages=max_messages
+        )
+        messages = [asdict(item) for item in parsed_list]
+        return {
+            "filename": filename,
+            "fileType": file_type,
+            "count": len(messages),
+            "messages": messages,
+        }
+
+    def classify_file(
+        self,
+        raw: bytes | str,
+        *,
+        filename: str = "",
+        encoding: str = "utf-8",
+        auto_blacklist: bool = True,
+        max_messages: int = 100,
+    ) -> dict[str, Any]:
+        parsed_list, file_type = extract_messages_from_file(
+            raw, filename=filename, encoding=encoding, max_messages=max_messages
+        )
+        if not parsed_list:
+            raise ValueError(
+                f"Không trích xuất được tin nhắn nào từ tệp '{filename or file_type}'."
+            )
+        items: list[dict[str, Any]] = []
+        for parsed in parsed_list:
+            cls_result = self.classify_message(
+                sender=parsed.sender,
+                subject=parsed.subject,
+                body=parsed.body,
+                auto_blacklist=auto_blacklist,
+                email_auth=parsed.auth or None,
+                reply_to=parsed.reply_to,
+                attachments=parsed.attachments or None,
+                extra_links=parsed.links or None,
+            )
+            items.append(
+                {
+                    "email": asdict(parsed),
+                    "classification": cls_result,
+                }
+            )
+        total = len(items)
+        spam_count = sum(1 for it in items if it["classification"]["is_spam"])
+        return {
+            "filename": filename,
+            "fileType": file_type,
+            "total": total,
+            "spamCount": spam_count,
+            "hamCount": total - spam_count,
+            "spamRate": round(spam_count / total, 4) if total else 0.0,
             "items": items,
         }
 
