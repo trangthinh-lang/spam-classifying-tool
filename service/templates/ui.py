@@ -27,6 +27,7 @@ def render_ui_html(
         "pageTitle": "Spam Classifier" if is_en else "Công cụ phân biệt thư rác",
         "themeToggle": "Dark / Light" if is_en else "Sáng / Tối",
         "tabAnalyze": "Analyze Message" if is_en else "Kiểm tra thư",
+        "tabInbox": "Forward Email" if is_en else "Nhận mail chuyển tiếp",
         "tabBatch": "Batch Check" if is_en else "Kiểm tra hàng loạt",
         "tabBlacklist": "Blacklist & Stats" if is_en else "Blacklist & Thống kê",
         "tabHistory": "History" if is_en else "Lịch sử",
@@ -136,6 +137,39 @@ def render_ui_html(
         "filterSpam": "SPAM only" if is_en else "Chỉ SPAM",
         "filterHam": "Safe only" if is_en else "Chỉ An toàn",
         "colPreview": "Source / Preview" if is_en else "Nguồn / Nội dung",
+        "inboxTitle": (
+            "Forwarded Email Inspection (@imail.edu.vn)"
+            if is_en
+            else "Nhận & phân tích email chuyển tiếp (@imail.edu.vn)"
+        ),
+        "inboxHint": (
+            "Forward any suspicious email from Gmail/Outlook to the random @imail.edu.vn address below. The system extracts the true original sender and scans it for SPAM."
+            if is_en
+            else "Chuyển tiếp (Forward) email nghi ngờ từ Gmail/Outlook tới địa chỉ @imail.edu.vn ngẫu nhiên bên dưới. Hệ thống sẽ tự tách nguồn gửi gốc và phân tích dấu hiệu SPAM."
+        ),
+        "inboxCopy": "Copy Address" if is_en else "Sao chép",
+        "inboxCopied": "Copied!" if is_en else "Đã sao chép!",
+        "inboxNew": "New Random Email" if is_en else "Tạo mail mới",
+        "inboxCheck": "Check Inbox" if is_en else "Kiểm tra hộp thư",
+        "inboxAutoPoll": "Auto-check every 10s" if is_en else "Tự động kiểm tra mỗi 10 giây",
+        "inboxAutoBl": (
+            "Auto-blacklist detected SPAM original sender"
+            if is_en
+            else "Tự động đưa nguồn SPAM gốc vào Blacklist"
+        ),
+        "inboxEmpty": (
+            "No forwarded emails received yet. Forward an email to this address and click Check Inbox."
+            if is_en
+            else "Chưa có thư nào gửi tới địa chỉ này. Hãy chuyển tiếp email từ Gmail/Outlook tới địa chỉ trên rồi bấm Kiểm tra hộp thư."
+        ),
+        "inboxOriginLabel": "Original source" if is_en else "Nguồn gửi gốc",
+        "inboxFwdByLabel": "Forwarded by" if is_en else "Người chuyển tiếp",
+        "inboxFwdBadge": "Forwarded origin extracted" if is_en else "Đã tách nguồn chuyển tiếp",
+        "inboxDirectBadge": "Direct email" if is_en else "Gửi trực tiếp",
+        "inboxOpenBtn": "Open in Analyzer" if is_en else "Mở sang Kiểm tra",
+        "inboxDelBtn": "Delete" if is_en else "Xóa thư",
+        "inboxCreating": "Generating @imail.edu.vn address..." if is_en else "Đang tạo địa chỉ @imail.edu.vn...",
+        "inboxChecking": "Checking inbox & analyzing..." if is_en else "Đang kiểm tra hộp thư & phân tích...",
     }
 
     layers_html = "".join(f"<li>{html.escape(item)}</li>" for item in t["layers"])
@@ -167,6 +201,17 @@ def render_ui_html(
             "emlParsing": t["emlParsing"],
             "emlLoaded": t["emlLoaded"],
             "colPreview": t["colPreview"],
+            "inboxCopied": t["inboxCopied"],
+            "inboxCopy": t["inboxCopy"],
+            "inboxEmpty": t["inboxEmpty"],
+            "inboxOriginLabel": t["inboxOriginLabel"],
+            "inboxFwdByLabel": t["inboxFwdByLabel"],
+            "inboxFwdBadge": t["inboxFwdBadge"],
+            "inboxDirectBadge": t["inboxDirectBadge"],
+            "inboxOpenBtn": t["inboxOpenBtn"],
+            "inboxDelBtn": t["inboxDelBtn"],
+            "inboxCreating": t["inboxCreating"],
+            "inboxChecking": t["inboxChecking"],
             "colSender": t["colSender"],
             "colVerdict": t["colVerdict"],
             "colRisk": t["colRisk"],
@@ -464,6 +509,42 @@ def render_ui_html(
       overflow: auto;
       max-height: 220px;
     }}
+    .inbox-addr-box {{
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }}
+    .inbox-addr-input {{
+      flex: 1 1 260px;
+      margin: 0 !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 13.5px !important;
+      background: var(--surface-2) !important;
+    }}
+    .inbox-list {{ display: grid; gap: 12px; margin-top: 12px; }}
+    .inbox-item {{
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--bg);
+    }}
+    .inbox-item-head {{
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }}
+    .inbox-item-meta {{
+      display: grid;
+      gap: 4px;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }}
   </style>
 </head>
 <body>
@@ -471,6 +552,7 @@ def render_ui_html(
     <nav class="nav-row" role="tablist">
       <div class="tabs">
         <button type="button" class="tab active" data-tab="analyze" role="tab">{html.escape(t['tabAnalyze'])}</button>
+        <button type="button" class="tab" data-tab="inbox" role="tab">{html.escape(t['tabInbox'])}</button>
         <button type="button" class="tab" data-tab="batch" role="tab">{html.escape(t['tabBatch'])}</button>
         <button type="button" class="tab" data-tab="blacklist" role="tab">{html.escape(t['tabBlacklist'])}</button>
         <button type="button" class="tab" data-tab="history" role="tab">{html.escape(t['tabHistory'])}</button>
@@ -528,6 +610,33 @@ def render_ui_html(
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- TAB 1.5: FORWARDED EMAIL INBOX (@imail.edu.vn) -->
+    <section id="tab-inbox" class="panel">
+      <div class="card">
+        <h2>{html.escape(t['inboxTitle'])}</h2>
+        <p class="hint">{html.escape(t['inboxHint'])}</p>
+        <div class="inbox-addr-box">
+          <input id="inboxEmailInput" class="inbox-addr-input" type="text" readonly value="" placeholder="tntxxxxxxxx@imail.edu.vn" />
+          <button type="button" class="secondary" id="inboxCopyBtn">{html.escape(t['inboxCopy'])}</button>
+          <button type="button" class="secondary" id="inboxNewBtn">{html.escape(t['inboxNew'])}</button>
+          <button type="button" class="primary" id="inboxCheckBtn">{html.escape(t['inboxCheck'])}</button>
+        </div>
+        <div class="btn-row" style="gap:16px;margin-bottom:6px;">
+          <label class="check-row" style="margin:0;">
+            <input id="inboxAutoPoll" type="checkbox" />
+            <span>{html.escape(t['inboxAutoPoll'])}</span>
+          </label>
+          <label class="check-row" style="margin:0;">
+            <input id="inboxAutoBl" type="checkbox" />
+            <span>{html.escape(t['inboxAutoBl'])}</span>
+          </label>
+        </div>
+        <p class="status-msg" id="inboxStatus"></p>
+        <div id="inboxSummary" class="kpi-grid" style="display:none;margin-top:10px;"></div>
+        <div id="inboxList" class="inbox-list"></div>
       </div>
     </section>
 
@@ -640,9 +749,14 @@ def render_ui_html(
 
     // Tab navigation
     let blLoaded = false;
+    let inboxInitialized = false;
     function activateTab(name) {{
       document.querySelectorAll('.tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === name));
       document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + name));
+      if (name === 'inbox' && !inboxInitialized) {{
+        inboxInitialized = true;
+        initForwardedInbox();
+      }}
       if (name === 'blacklist' && !blLoaded) {{
         blLoaded = true;
         refreshStatsAndBlacklist();
@@ -1335,6 +1449,231 @@ def render_ui_html(
       }} catch (err) {{
         status.className = 'status-msg err';
         status.textContent = err.message;
+      }}
+    }});
+
+    // Forwarded Email Inbox (@imail.edu.vn via TMail API)
+    const INBOX_STORAGE_KEY = 'vietops-spam-classifier:tmail:' + encodeURIComponent(CFG.userId);
+    let inboxPollTimer = null;
+
+    async function createNewInboxAddress() {{
+      const emailEl = document.getElementById('inboxEmailInput');
+      const status = document.getElementById('inboxStatus');
+      status.className = 'status-msg';
+      status.textContent = T.inboxCreating;
+      try {{
+        const data = await apiFetch('inbox/create', {{
+          method: 'POST',
+          headers: {{ 'Content-Type': 'application/json' }},
+          body: JSON.stringify({{ prefix: 'tnt' }})
+        }});
+        emailEl.value = data.email;
+        try {{ localStorage.setItem(INBOX_STORAGE_KEY, data.email); }} catch {{}}
+        status.textContent = '';
+        document.getElementById('inboxSummary').style.display = 'none';
+        renderInboxMessages([]);
+      }} catch (err) {{
+        status.className = 'status-msg err';
+        status.textContent = err.message;
+      }}
+    }}
+
+    async function initForwardedInbox() {{
+      const emailEl = document.getElementById('inboxEmailInput');
+      let saved = '';
+      try {{ saved = localStorage.getItem(INBOX_STORAGE_KEY) || ''; }} catch {{}}
+      if (saved && saved.includes('@')) {{
+        emailEl.value = saved;
+        await checkForwardedInbox();
+      }} else {{
+        await createNewInboxAddress();
+      }}
+    }}
+
+    async function checkForwardedInbox() {{
+      const email = document.getElementById('inboxEmailInput').value.trim();
+      const status = document.getElementById('inboxStatus');
+      if (!email) {{
+        await createNewInboxAddress();
+        return;
+      }}
+      const autoBl = document.getElementById('inboxAutoBl').checked ? 'true' : 'false';
+      status.className = 'status-msg';
+      status.textContent = T.inboxChecking;
+      try {{
+        const qs = new URLSearchParams({{ email, autoBlacklist: autoBl }}).toString();
+        const data = await apiFetch('inbox/messages?' + qs);
+        status.textContent = '';
+        const sum = document.getElementById('inboxSummary');
+        sum.style.display = 'grid';
+        sum.replaceChildren();
+        [
+          [T.totalLabel, data.total],
+          [T.spamLabel, data.spamCount],
+          [T.hamLabel, data.hamCount]
+        ].forEach(([lbl, val]) => {{
+          const k = document.createElement('div');
+          k.className = 'kpi';
+          const kl = document.createElement('div');
+          kl.className = 'k-label';
+          kl.textContent = lbl;
+          const kv = document.createElement('div');
+          kv.className = 'k-val';
+          kv.textContent = String(val);
+          k.append(kl, kv);
+          sum.appendChild(k);
+        }});
+        renderInboxMessages(data.items || []);
+        if (data.spamCount > 0 && autoBl === 'true') blLoaded = false;
+      }} catch (err) {{
+        status.className = 'status-msg err';
+        status.textContent = err.message;
+      }}
+    }}
+
+    function renderInboxMessages(items) {{
+      const list = document.getElementById('inboxList');
+      list.replaceChildren();
+      if (!items.length) {{
+        const p = document.createElement('p');
+        p.className = 'hint';
+        p.textContent = T.inboxEmpty;
+        list.appendChild(p);
+        return;
+      }}
+      items.forEach((item) => {{
+        const origin = item.origin || {{}};
+        const cls = item.classification || {{}};
+        const card = document.createElement('div');
+        card.className = 'inbox-item';
+
+        const head = document.createElement('div');
+        head.className = 'inbox-item-head';
+        const left = document.createElement('div');
+        const subj = document.createElement('div');
+        subj.style.fontWeight = '700';
+        subj.style.fontSize = '14px';
+        subj.textContent = origin.original_subject || '(no subject)';
+        const timeEl = document.createElement('div');
+        timeEl.style.fontSize = '11.5px';
+        timeEl.style.color = 'var(--muted)';
+        timeEl.textContent = [item.receivedAt, item.dateDiff].filter(Boolean).join(' · ');
+        left.append(subj, timeEl);
+
+        const right = document.createElement('div');
+        right.className = 'btn-row';
+        const fwdBadge = document.createElement('span');
+        fwdBadge.className = 'badge neutral';
+        fwdBadge.textContent = origin.is_forwarded ? T.inboxFwdBadge : T.inboxDirectBadge;
+        const vBadge = document.createElement('span');
+        vBadge.className = 'badge ' + (cls.is_spam ? 'spam' : 'ham');
+        vBadge.textContent = (cls.is_spam ? 'SPAM ' : 'HAM ') + pct(cls.risk_score);
+        right.append(fwdBadge, vBadge);
+        head.append(left, right);
+        card.appendChild(head);
+
+        const meta = document.createElement('div');
+        meta.className = 'inbox-item-meta';
+        const origLine = document.createElement('div');
+        origLine.innerHTML = '';
+        const origLbl = document.createElement('strong');
+        origLbl.textContent = T.inboxOriginLabel + ': ';
+        const origVal = document.createElement('span');
+        origVal.className = 'mono';
+        origVal.textContent = origin.original_sender_raw || origin.original_sender || 'N/A';
+        origLine.append(origLbl, origVal);
+        meta.appendChild(origLine);
+
+        if (origin.is_forwarded && origin.forwarded_by_email) {{
+          const fwdLine = document.createElement('div');
+          fwdLine.style.color = 'var(--muted)';
+          const fl = document.createElement('span');
+          fl.textContent = T.inboxFwdByLabel + ': ';
+          const fv = document.createElement('span');
+          fv.className = 'mono';
+          fv.textContent = origin.forwarded_by_email;
+          fwdLine.append(fl, fv);
+          meta.appendChild(fwdLine);
+        }}
+        card.appendChild(meta);
+
+        const bars = document.createElement('div');
+        bars.className = 'bars';
+        bars.append(
+          makeBar(T.riskTotal, cls.risk_score),
+          makeBar(T.riskDomain, cls.domain_ml_score),
+          makeBar(T.riskContent, cls.content_ml_score)
+        );
+        card.appendChild(bars);
+
+        const rList = document.createElement('ul');
+        rList.className = 'reasons';
+        (cls.reasons || []).forEach((r) => {{
+          const li = document.createElement('li');
+          li.textContent = r;
+          rList.appendChild(li);
+        }});
+        card.appendChild(rList);
+
+        const actions = document.createElement('div');
+        actions.className = 'btn-row';
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = 'secondary';
+        openBtn.textContent = T.inboxOpenBtn;
+        openBtn.addEventListener('click', () => {{
+          clearEmlMeta();
+          document.getElementById('sender').value = origin.original_sender || '';
+          document.getElementById('subject').value = origin.original_subject || '';
+          document.getElementById('body').value = origin.original_body || '';
+          renderSingleResult(cls);
+          activateTab('analyze');
+        }});
+        actions.appendChild(openBtn);
+
+        if (item.id) {{
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'danger-sm';
+          delBtn.textContent = T.inboxDelBtn;
+          delBtn.addEventListener('click', async () => {{
+            delBtn.disabled = true;
+            try {{
+              await apiFetch('inbox/message?id=' + encodeURIComponent(item.id), {{ method: 'DELETE' }});
+              await checkForwardedInbox();
+            }} catch (err) {{
+              document.getElementById('inboxStatus').className = 'status-msg err';
+              document.getElementById('inboxStatus').textContent = err.message;
+              delBtn.disabled = false;
+            }}
+          }});
+          actions.appendChild(delBtn);
+        }}
+        card.appendChild(actions);
+        list.appendChild(card);
+      }});
+    }}
+
+    document.getElementById('inboxCopyBtn').addEventListener('click', async () => {{
+      const val = document.getElementById('inboxEmailInput').value;
+      if (!val) return;
+      try {{
+        await navigator.clipboard.writeText(val);
+        const btn = document.getElementById('inboxCopyBtn');
+        btn.textContent = T.inboxCopied;
+        setTimeout(() => {{ btn.textContent = T.inboxCopy; }}, 1500);
+      }} catch {{}}
+    }});
+    document.getElementById('inboxNewBtn').addEventListener('click', createNewInboxAddress);
+    document.getElementById('inboxCheckBtn').addEventListener('click', checkForwardedInbox);
+    document.getElementById('inboxAutoPoll').addEventListener('change', (ev) => {{
+      if (inboxPollTimer) {{
+        clearInterval(inboxPollTimer);
+        inboxPollTimer = null;
+      }}
+      if (ev.target.checked) {{
+        checkForwardedInbox();
+        inboxPollTimer = setInterval(checkForwardedInbox, 10000);
       }}
     }});
   </script>

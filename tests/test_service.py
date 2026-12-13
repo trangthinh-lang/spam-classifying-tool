@@ -24,6 +24,7 @@ from service.app import create_app
 from service.config import SERVICE_SLUG
 from service.security import sign_hmac
 from service.services.spam_service import SpamGuardService
+from service.services.tmail_service import ForwardedInboxService, TMailClient
 
 
 async def _call_asgi(
@@ -648,6 +649,127 @@ class SpamClassifierServiceTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(z_data["total"], 3)
         self.assertEqual(z_data["spamCount"], 2)
         self.assertEqual(z_data["hamCount"], 1)
+
+    async def test_forwarded_inbox_create_fetch_origin_extract_and_delete(self) -> None:
+        class _FakeTMailClient(TMailClient):
+            def __init__(self) -> None:
+                super().__init__(
+                    base_url="https://imail.edu.vn",
+                    api_key="test_key",
+                    default_domain="imail.edu.vn",
+                )
+                self.deleted_ids: list[str] = []
+
+            def list_domains(self) -> list[str]:
+                return ["imail.edu.vn"]
+
+            def create_email(
+                self, *, username: str = "", prefix: str = "tnt", domain: str = ""
+            ) -> str:
+                return f"{prefix}abc12345@imail.edu.vn"
+
+            def fetch_messages(self, email: str) -> list[dict[str, Any]]:
+                return [
+                    {
+                        "id": 9001,
+                        "subject": "Fwd: Chúc mừng trúng thưởng 500 triệu!",
+                        "sender_name": "Minh Nguyen",
+                        "sender_email": "minh.nguyen@gmail.com",
+                        "date": "13 Dec 2026 09:00 AM",
+                        "datediff": "1 min ago",
+                        "content": (
+                            "<div>---------- Thư đã chuyển tiếp ---------<br>"
+                            "Từ: Khuyến Mãi &lt;promo-alert@0-mail.com&gt;<br>"
+                            "Ngày: T7, 12 thg 12, 2026<br>"
+                            "Chủ đề: Chúc mừng trúng thưởng 500 triệu!<br>"
+                            "Đến: minh.nguyen@gmail.com<br><br>"
+                            'Chúc mừng bạn đã trúng thưởng 500 triệu đồng! Nhấn vào '
+                            '<a href="http://0-mail.com/claim">link nhận quà</a> ngay!</div>'
+                        ),
+                        "attachments": [],
+                    },
+                    {
+                        "id": 9002,
+                        "subject": "Fwd: Tuesday Architecture Review",
+                        "sender_name": "Minh Nguyen",
+                        "sender_email": "minh.nguyen@gmail.com",
+                        "date": "13 Dec 2026 09:05 AM",
+                        "datediff": "just now",
+                        "content": (
+                            "---------- Forwarded message ---------\n"
+                            "From: Sarah Chen <sarah.chen@outlook.com>\n"
+                            "Date: Sat, Dec 12, 2026 at 10:00 AM\n"
+                            "Subject: Tuesday Architecture Review\n"
+                            "To: minh.nguyen@gmail.com\n\n"
+                            "Hi team, please review the attached quarterly report before our Tuesday meeting."
+                        ),
+                        "attachments": [],
+                    },
+                ]
+
+            def delete_message(self, message_id: str | int) -> dict[str, Any]:
+                self.deleted_ids.append(str(message_id))
+                return {"deleted": True, "id": str(message_id), "raw": "OK"}
+
+        fake_client = _FakeTMailClient()
+        inbox_svc = ForwardedInboxService(client=fake_client, spam_service=self.svc)
+
+        with (
+            patch("service.routes.inbox.get_inbox_service", return_value=inbox_svc),
+            patch("service.routes.v1.get_inbox_service", return_value=inbox_svc),
+        ):
+            # 1. Domains
+            status, _, body = await _call_asgi(self.app, "GET", "/ui/api/inbox/domains")
+            self.assertEqual(status, 200)
+            self.assertEqual(json.loads(body)["data"]["domains"], ["imail.edu.vn"])
+
+            # 2. Create random @imail.edu.vn address
+            status, _, body = await _call_asgi(
+                self.app,
+                "POST",
+                "/ui/api/inbox/create",
+                body=json.dumps({"prefix": "tnt"}).encode("utf-8"),
+            )
+            self.assertEqual(status, 200)
+            created_email = json.loads(body)["data"]["email"]
+            self.assertTrue(created_email.endswith("@imail.edu.vn"))
+
+            # 3. Fetch & analyze forwarded emails — must identify true spammer and NOT blacklist forwarder
+            status, _, body = await _call_asgi(
+                self.app,
+                "GET",
+                "/api/inbox/messages",
+                query_string=f"email={created_email}&autoBlacklist=true",
+            )
+            self.assertEqual(status, 200)
+            data = json.loads(body)["data"]
+            self.assertEqual(data["total"], 2)
+            self.assertEqual(data["spamCount"], 1)
+            self.assertEqual(data["hamCount"], 1)
+
+            spam_item = data["items"][0]
+            self.assertTrue(spam_item["origin"]["is_forwarded"])
+            self.assertEqual(spam_item["origin"]["original_sender"], "promo-alert@0-mail.com")
+            self.assertEqual(spam_item["origin"]["forwarded_by_email"], "minh.nguyen@gmail.com")
+            self.assertTrue(spam_item["classification"]["is_spam"])
+            # Forwarder's personal gmail must NEVER be blacklisted
+            self.assertFalse(
+                self.svc.classifier.blacklist.is_blacklisted_email("minh.nguyen@gmail.com")
+            )
+            self.assertTrue(
+                self.svc.classifier.blacklist.is_blacklisted_email("promo-alert@0-mail.com")
+            )
+
+            ham_item = data["items"][1]
+            self.assertEqual(ham_item["origin"]["original_sender"], "sarah.chen@outlook.com")
+            self.assertFalse(ham_item["classification"]["is_spam"])
+
+            # 4. Delete message
+            status, _, body = await _call_asgi(
+                self.app, "DELETE", "/ui/api/inbox/message", query_string="id=9001"
+            )
+            self.assertEqual(status, 200)
+            self.assertEqual(fake_client.deleted_ids, ["9001"])
 
     async def test_ui_page_is_frameless_and_syncs_theme_with_hub(self) -> None:
         with patch.dict(os.environ, {"VIETOPS_SHARED_SECRET": self.secret}):

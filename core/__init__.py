@@ -30,6 +30,7 @@ from core.file_extractor import (
     extract_messages_from_file,
     extract_messages_from_paths,
 )
+from core.forward_parser import ForwardedOrigin, extract_forwarded_email
 
 __all__ = [
     "BLACKLIST_JSON",
@@ -41,6 +42,7 @@ __all__ = [
     "DATA_DIR",
     "DEMO_SAMPLES",
     "DatasetLoader",
+    "ForwardedOrigin",
     "LITE_MODEL_PATH",
     "LoadedDatasets",
     "MODEL_PATH",
@@ -51,6 +53,7 @@ __all__ = [
     "SpamClassifier",
     "extract_domain",
     "extract_email",
+    "extract_forwarded_email",
     "extract_messages_from_file",
     "extract_messages_from_paths",
     "normalize_domain",

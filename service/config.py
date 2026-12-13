@@ -14,8 +14,38 @@ SERVICE_SLUG = (
     os.environ.get("VIETOPS_TOOL_SLUG", "spam-classifying-tool").strip()
     or "spam-classifying-tool"
 )
-SERVICE_VERSION = "2.0.0"
+SERVICE_VERSION = "2.1.0"
 STARTED_AT = time.time()
+
+TMAIL_BASE_URL = (
+    os.environ.get("TMAIL_BASE_URL", "https://imail.edu.vn").strip().rstrip("/")
+)
+TMAIL_DEFAULT_DOMAIN = (
+    os.environ.get("TMAIL_DEFAULT_DOMAIN", "imail.edu.vn").strip().lower()
+    or "imail.edu.vn"
+)
+_DEFAULT_TMAIL_API_KEY = "c3VueamzsMPQ0dZX7YGJ"
+
+
+def get_tmail_base_url() -> str:
+    return (
+        os.environ.get("TMAIL_BASE_URL", TMAIL_BASE_URL).strip().rstrip("/")
+        or "https://imail.edu.vn"
+    )
+
+
+def get_tmail_api_key() -> str:
+    return (
+        os.environ.get("TMAIL_API_KEY", _DEFAULT_TMAIL_API_KEY).strip()
+        or _DEFAULT_TMAIL_API_KEY
+    )
+
+
+def get_tmail_default_domain() -> str:
+    return (
+        os.environ.get("TMAIL_DEFAULT_DOMAIN", TMAIL_DEFAULT_DOMAIN).strip().lower()
+        or "imail.edu.vn"
+    )
 
 
 def get_service_slug() -> str:

@@ -8,7 +8,7 @@ from service.context import RequestContext
 from service.http import iso_utc_now
 from service.router import Router
 from service.security import require_hmac_signature
-from service.services import get_spam_service
+from service.services import TMailError, get_inbox_service, get_spam_service
 
 router = Router(prefix="/v1", middlewares=(require_hmac_signature,))
 
@@ -93,6 +93,27 @@ def _summarize(action: str, output: Any, lang: str) -> str:
             f"Scanned {total} message(s) from {ftype} ({spam_count} SPAM)."
             if is_en
             else f"Đã quét {total} tin nhắn từ tệp {ftype} ({spam_count} SPAM)."
+        )
+    if action == "inbox_create" and isinstance(output, dict):
+        email = output.get("email", "")
+        return (
+            f"Created temporary forwarding address: {email}"
+            if is_en
+            else f"Đã tạo hộp thư chuyển tiếp: {email}"
+        )
+    if action == "inbox_check" and isinstance(output, dict):
+        total = output.get("total", 0)
+        spam_count = output.get("spamCount", 0)
+        return (
+            f"Checked forwarded inbox: {total} message(s) ({spam_count} SPAM)."
+            if is_en
+            else f"Đã kiểm tra hộp thư chuyển tiếp: {total} thư ({spam_count} SPAM)."
+        )
+    if action == "inbox_delete" and isinstance(output, dict):
+        return (
+            f"Deleted inbox message {output.get('id', '')}."
+            if is_en
+            else f"Đã xóa thư {output.get('id', '')} khỏi hộp thư tạm."
         )
     if action == "stats":
         return (
@@ -252,9 +273,29 @@ async def execute_action(ctx: RequestContext) -> None:
         elif action == "stats":
             output = svc.get_stats()
             canonical = action
+        elif action == "inbox_create":
+            output = get_inbox_service().create_inbox(
+                prefix=str(input_data.get("prefix") or "tnt"),
+                username=str(input_data.get("username") or ""),
+                domain=str(input_data.get("domain") or ""),
+            )
+            canonical = "inbox_create"
+        elif action == "inbox_check":
+            output = get_inbox_service().fetch_and_analyze(
+                str(input_data.get("email") or ""),
+                auto_blacklist=bool(input_data.get("autoBlacklist", False)),
+            )
+            canonical = "inbox_check"
+        elif action == "inbox_delete":
+            output = get_inbox_service().delete_message(
+                str(input_data.get("messageId") or input_data.get("id") or "")
+            )
+            canonical = "inbox_delete"
         else:
             msg = (
                 "Unsupported action. Use one of: classify, batch_classify, "
+                "parse_eml, classify_eml, parse_file, classify_file, "
+                "inbox_create, inbox_check, inbox_delete, "
                 "blacklist_list, blacklist_add, blacklist_remove, stats."
             )
             await ctx.send_json(
@@ -284,10 +325,11 @@ async def execute_action(ctx: RequestContext) -> None:
                 "timestamp": iso_utc_now(),
             },
         )
-    except (ValueError, TypeError) as exc:
+    except (ValueError, TypeError, TMailError) as exc:
         msg = str(exc)
+        status_code = exc.status_code if isinstance(exc, TMailError) else 400
         await ctx.send_json(
-            400,
+            status_code,
             {
                 "status": "error",
                 "action": action,

@@ -86,6 +86,10 @@ python code.py interactive
 | `POST` | `/ui/api/classify-eml` | Trích xuất và phân loại trực tiếp tệp `.eml` / `.mbox` (tận dụng header SPF/DKIM/DMARC & đính kèm) |
 | `POST` | `/ui/api/parse-file` | Trích xuất tin nhắn từ mọi tệp tải lên (`.eml`, `.mbox`, `.csv`, `.tsv`, `.xlsx`, `.docx`, `.json`, `.jsonl`, `.txt`, `.html`, `.zip`) |
 | `POST` | `/ui/api/classify-file` | Quét & phân loại SPAM trực tiếp trên mọi tệp người dùng tải lên |
+| `GET` | `/ui/api/inbox/domains` | Lấy danh sách domain hộp thư tạm từ TMail (`imail.edu.vn`) |
+| `POST` | `/ui/api/inbox/create` | Tạo ngẫu nhiên địa chỉ `...@imail.edu.vn` để nhận email chuyển tiếp |
+| `GET` | `/ui/api/inbox/messages` | Đọc email chuyển tiếp từ hộp thư tạm, tách nguồn gửi gốc & phân tích SPAM |
+| `DELETE` | `/ui/api/inbox/message` | Xóa email đã kiểm tra khỏi hộp thư tạm |
 | `POST` | `/ui/api/batch` | Phân loại hàng loạt hoặc chạy 5 mẫu song ngữ (`{"demo": true}`) |
 | `GET` | `/ui/api/stats` | Thống kê độ chính xác mô hình ML, CSDL miền đáng ngờ và blacklist |
 | `GET`/`POST`/`DELETE` | `/ui/api/blacklist` | Tra cứu, thêm và gỡ email/tên miền khỏi blacklist |
@@ -95,6 +99,7 @@ python code.py interactive
 1. Trên **Vercel → Project → Settings → Environment Variables**, đặt:
    - `VIETOPS_SHARED_SECRET`: khớp 100% với `sharedSecret` (`vhmac_...`) của tool trên VietOps Admin.
    - `VIETOPS_TOOL_SLUG`: slug tool đã đăng ký trên VietOps (mặc định `spam-classifying-tool`).
+   - *(Tùy chọn)* `TMAIL_BASE_URL` (mặc định `https://imail.edu.vn`), `TMAIL_DEFAULT_DOMAIN` (mặc định `imail.edu.vn`), `TMAIL_API_KEY` (khóa API TMail).
 2. Trên **Vercel → Project → Settings → Deployment Protection**: tắt **Vercel Authentication** để `api.vietops.com` gọi được `GET /health` không bị chặn HTTP 401.
 3. Sau khi thay đổi biến môi trường, bấm **Redeploy**.
 

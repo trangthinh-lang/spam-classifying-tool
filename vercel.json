@@ -18,6 +18,10 @@
     { "source": "/ui/api/demo", "destination": "/api?route=ui-demo" },
     { "source": "/ui/api/stats", "destination": "/api?route=ui-stats" },
     { "source": "/ui/api/blacklist", "destination": "/api?route=ui-blacklist" },
+    { "source": "/ui/api/inbox/domains", "destination": "/api?route=ui-inbox-domains" },
+    { "source": "/ui/api/inbox/create", "destination": "/api?route=ui-inbox-create" },
+    { "source": "/ui/api/inbox/messages", "destination": "/api?route=ui-inbox-messages" },
+    { "source": "/ui/api/inbox/message", "destination": "/api?route=ui-inbox-delete" },
     { "source": "/api/session", "destination": "/api?route=ui-session" },
     { "source": "/api/classify", "destination": "/api?route=ui-classify" },
     { "source": "/api/parse-eml", "destination": "/api?route=ui-parse-eml" },
@@ -28,6 +32,10 @@
     { "source": "/api/demo", "destination": "/api?route=ui-demo" },
     { "source": "/api/stats", "destination": "/api?route=ui-stats" },
     { "source": "/api/blacklist", "destination": "/api?route=ui-blacklist" },
+    { "source": "/api/inbox/domains", "destination": "/api?route=ui-inbox-domains" },
+    { "source": "/api/inbox/create", "destination": "/api?route=ui-inbox-create" },
+    { "source": "/api/inbox/messages", "destination": "/api?route=ui-inbox-messages" },
+    { "source": "/api/inbox/message", "destination": "/api?route=ui-inbox-delete" },
     { "source": "/(.*)", "destination": "/api?path=/$1" }
   ]
 }
