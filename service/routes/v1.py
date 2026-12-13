@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from typing import Any
 
 from service.context import RequestContext
@@ -274,21 +275,24 @@ async def execute_action(ctx: RequestContext) -> None:
             output = svc.get_stats()
             canonical = action
         elif action == "inbox_create":
-            output = get_inbox_service().create_inbox(
+            output = await asyncio.to_thread(
+                get_inbox_service().create_inbox,
                 prefix=str(input_data.get("prefix") or "tnt"),
                 username=str(input_data.get("username") or ""),
                 domain=str(input_data.get("domain") or ""),
             )
             canonical = "inbox_create"
         elif action == "inbox_check":
-            output = get_inbox_service().fetch_and_analyze(
+            output = await asyncio.to_thread(
+                get_inbox_service().fetch_and_analyze,
                 str(input_data.get("email") or ""),
                 auto_blacklist=bool(input_data.get("autoBlacklist", False)),
             )
             canonical = "inbox_check"
         elif action == "inbox_delete":
-            output = get_inbox_service().delete_message(
-                str(input_data.get("messageId") or input_data.get("id") or "")
+            output = await asyncio.to_thread(
+                get_inbox_service().delete_message,
+                str(input_data.get("messageId") or input_data.get("id") or ""),
             )
             canonical = "inbox_delete"
         else:

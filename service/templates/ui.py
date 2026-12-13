@@ -151,7 +151,9 @@ def render_ui_html(
         "inboxCopied": "Copied!" if is_en else "Đã sao chép!",
         "inboxNew": "New Random Email" if is_en else "Tạo mail mới",
         "inboxCheck": "Check Inbox" if is_en else "Kiểm tra hộp thư",
-        "inboxAutoPoll": "Auto-check every 10s" if is_en else "Tự động kiểm tra mỗi 10 giây",
+        "inboxAutoPoll": "Auto-listen for new mail (3s)" if is_en else "Tự động nhận thư mới (3 giây)",
+        "inboxLiveStatus": "Listening · Last checked" if is_en else "Đang tự động chờ thư · Cập nhật",
+        "inboxRetrying": "Mail server is slow, retrying..." if is_en else "Máy chủ mail đang phản hồi chậm, tự thử lại...",
         "inboxAutoBl": (
             "Auto-blacklist detected SPAM original sender"
             if is_en
@@ -212,6 +214,8 @@ def render_ui_html(
             "inboxDelBtn": t["inboxDelBtn"],
             "inboxCreating": t["inboxCreating"],
             "inboxChecking": t["inboxChecking"],
+            "inboxLiveStatus": t["inboxLiveStatus"],
+            "inboxRetrying": t["inboxRetrying"],
             "colSender": t["colSender"],
             "colVerdict": t["colVerdict"],
             "colRisk": t["colRisk"],
@@ -626,7 +630,7 @@ def render_ui_html(
         </div>
         <div class="btn-row" style="gap:16px;margin-bottom:6px;">
           <label class="check-row" style="margin:0;">
-            <input id="inboxAutoPoll" type="checkbox" />
+            <input id="inboxAutoPoll" type="checkbox" checked />
             <span>{html.escape(t['inboxAutoPoll'])}</span>
           </label>
           <label class="check-row" style="margin:0;">
@@ -739,7 +743,10 @@ def render_ui_html(
 
     async function apiFetch(endpoint, options = {{}}) {{
       const headers = Object.assign({{ 'X-Lang': CFG.lang }}, options.headers || {{}});
-      const res = await fetch(apiUrl(endpoint), Object.assign({{}}, options, {{ headers }}));
+      const res = await fetch(
+        apiUrl(endpoint),
+        Object.assign({{ cache: 'no-store' }}, options, {{ headers }})
+      );
       const json = await res.json();
       if (!res.ok || json.ok === false) {{
         throw new Error(json.error || json.summary || json.message || ('HTTP ' + res.status));
@@ -750,12 +757,20 @@ def render_ui_html(
     // Tab navigation
     let blLoaded = false;
     let inboxInitialized = false;
+    let activeTabName = 'analyze';
     function activateTab(name) {{
+      activeTabName = name;
       document.querySelectorAll('.tab').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === name));
       document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + name));
-      if (name === 'inbox' && !inboxInitialized) {{
-        inboxInitialized = true;
-        initForwardedInbox();
+      if (name === 'inbox') {{
+        if (!inboxInitialized) {{
+          inboxInitialized = true;
+          initForwardedInbox();
+        }} else {{
+          scheduleInboxPoll(true);
+        }}
+      }} else {{
+        stopInboxPolling();
       }}
       if (name === 'blacklist' && !blLoaded) {{
         blLoaded = true;
@@ -1454,9 +1469,64 @@ def render_ui_html(
 
     // Forwarded Email Inbox (@imail.edu.vn via TMail API)
     const INBOX_STORAGE_KEY = 'vietops-spam-classifier:tmail:' + encodeURIComponent(CFG.userId);
+    const INBOX_POLL_INTERVAL_MS = 3000;
     let inboxPollTimer = null;
+    let inboxInFlight = null;
+    let inboxInFlightEmail = '';
+    let inboxLastSignature = '';
+    let inboxCurrentData = null;
+
+    function stopInboxPolling() {{
+      if (inboxPollTimer) {{
+        clearTimeout(inboxPollTimer);
+        inboxPollTimer = null;
+      }}
+    }}
+
+    function shouldPollInbox() {{
+      const toggle = document.getElementById('inboxAutoPoll');
+      return !!(toggle && toggle.checked && activeTabName === 'inbox' && !document.hidden);
+    }}
+
+    function scheduleInboxPoll(immediate = false) {{
+      stopInboxPolling();
+      if (!shouldPollInbox()) return;
+      if (immediate) {{
+        checkForwardedInbox({{ silent: true }});
+        return;
+      }}
+      inboxPollTimer = setTimeout(() => {{
+        inboxPollTimer = null;
+        if (shouldPollInbox()) {{
+          checkForwardedInbox({{ silent: true }});
+        }}
+      }}, INBOX_POLL_INTERVAL_MS);
+    }}
+
+    function renderInboxSummary(data) {{
+      const sum = document.getElementById('inboxSummary');
+      sum.style.display = 'grid';
+      sum.replaceChildren();
+      [
+        [T.totalLabel, data.total],
+        [T.spamLabel, data.spamCount],
+        [T.hamLabel, data.hamCount]
+      ].forEach(([lbl, val]) => {{
+        const k = document.createElement('div');
+        k.className = 'kpi';
+        const kl = document.createElement('div');
+        kl.className = 'k-label';
+        kl.textContent = lbl;
+        const kv = document.createElement('div');
+        kv.className = 'k-val';
+        kv.textContent = String(val);
+        k.append(kl, kv);
+        sum.appendChild(k);
+      }});
+    }}
 
     async function createNewInboxAddress() {{
+      stopInboxPolling();
       const emailEl = document.getElementById('inboxEmailInput');
       const status = document.getElementById('inboxStatus');
       status.className = 'status-msg';
@@ -1468,10 +1538,13 @@ def render_ui_html(
           body: JSON.stringify({{ prefix: 'tnt' }})
         }});
         emailEl.value = data.email;
+        inboxLastSignature = '';
+        inboxCurrentData = {{ email: data.email, total: 0, spamCount: 0, hamCount: 0, items: [] }};
         try {{ localStorage.setItem(INBOX_STORAGE_KEY, data.email); }} catch {{}}
         status.textContent = '';
         document.getElementById('inboxSummary').style.display = 'none';
         renderInboxMessages([]);
+        scheduleInboxPoll(false);
       }} catch (err) {{
         status.className = 'status-msg err';
         status.textContent = err.message;
@@ -1484,51 +1557,83 @@ def render_ui_html(
       try {{ saved = localStorage.getItem(INBOX_STORAGE_KEY) || ''; }} catch {{}}
       if (saved && saved.includes('@')) {{
         emailEl.value = saved;
-        await checkForwardedInbox();
+        await checkForwardedInbox({{ silent: false }});
       }} else {{
         await createNewInboxAddress();
       }}
     }}
 
-    async function checkForwardedInbox() {{
+    async function checkForwardedInbox(opts = {{}}) {{
+      const silent = !!opts.silent;
       const email = document.getElementById('inboxEmailInput').value.trim();
       const status = document.getElementById('inboxStatus');
       if (!email) {{
         await createNewInboxAddress();
         return;
       }}
-      const autoBl = document.getElementById('inboxAutoBl').checked ? 'true' : 'false';
-      status.className = 'status-msg';
-      status.textContent = T.inboxChecking;
-      try {{
-        const qs = new URLSearchParams({{ email, autoBlacklist: autoBl }}).toString();
-        const data = await apiFetch('inbox/messages?' + qs);
-        status.textContent = '';
-        const sum = document.getElementById('inboxSummary');
-        sum.style.display = 'grid';
-        sum.replaceChildren();
-        [
-          [T.totalLabel, data.total],
-          [T.spamLabel, data.spamCount],
-          [T.hamLabel, data.hamCount]
-        ].forEach(([lbl, val]) => {{
-          const k = document.createElement('div');
-          k.className = 'kpi';
-          const kl = document.createElement('div');
-          kl.className = 'k-label';
-          kl.textContent = lbl;
-          const kv = document.createElement('div');
-          kv.className = 'k-val';
-          kv.textContent = String(val);
-          k.append(kl, kv);
-          sum.appendChild(k);
-        }});
-        renderInboxMessages(data.items || []);
-        if (data.spamCount > 0 && autoBl === 'true') blLoaded = false;
-      }} catch (err) {{
-        status.className = 'status-msg err';
-        status.textContent = err.message;
+      // Reuse in-flight request for the same address instead of piling up duplicate IMAP polls
+      if (inboxInFlight && inboxInFlightEmail === email) {{
+        if (!silent) {{
+          status.className = 'status-msg';
+          status.textContent = T.inboxChecking;
+        }}
+        return inboxInFlight;
       }}
+
+      stopInboxPolling();
+      const autoBl = document.getElementById('inboxAutoBl').checked ? 'true' : 'false';
+      if (!silent || !inboxCurrentData) {{
+        status.className = 'status-msg';
+        status.textContent = T.inboxChecking;
+      }}
+
+      const runPromise = (async () => {{
+        const reqStarted = performance.now();
+        try {{
+          const qs = new URLSearchParams({{
+            email,
+            autoBlacklist: autoBl,
+            _t: String(Date.now())
+          }}).toString();
+          const data = await apiFetch('inbox/messages?' + qs);
+          // Ignore stale response if user switched to a new email while request was in flight
+          if (document.getElementById('inboxEmailInput').value.trim() !== email) {{
+            return;
+          }}
+          const elapsedSec = ((performance.now() - reqStarted) / 1000).toFixed(1);
+          const nowStr = new Date().toLocaleTimeString();
+          status.className = 'status-msg';
+          status.textContent = T.inboxLiveStatus + ': ' + nowStr + ' (' + elapsedSec + 's)';
+
+          inboxCurrentData = data;
+          const items = data.items || [];
+          const sig = email + '|' + items.map((it) => it.id + ':' + (it.dateDiff || '')).join(',');
+          renderInboxSummary(data);
+          if (sig !== inboxLastSignature || !document.getElementById('inboxList').childElementCount) {{
+            inboxLastSignature = sig;
+            renderInboxMessages(items);
+          }}
+          if (data.spamCount > 0 && autoBl === 'true') blLoaded = false;
+        }} catch (err) {{
+          if (silent && shouldPollInbox()) {{
+            status.className = 'status-msg';
+            status.textContent = T.inboxRetrying;
+          }} else {{
+            status.className = 'status-msg err';
+            status.textContent = err.message;
+          }}
+        }} finally {{
+          if (inboxInFlight === runPromise) {{
+            inboxInFlight = null;
+            inboxInFlightEmail = '';
+          }}
+          scheduleInboxPoll(false);
+        }}
+      }})();
+
+      inboxInFlight = runPromise;
+      inboxInFlightEmail = email;
+      return runPromise;
     }}
 
     function renderInboxMessages(items) {{
@@ -1640,7 +1745,17 @@ def render_ui_html(
             delBtn.disabled = true;
             try {{
               await apiFetch('inbox/message?id=' + encodeURIComponent(item.id), {{ method: 'DELETE' }});
-              await checkForwardedInbox();
+              if (inboxCurrentData && Array.isArray(inboxCurrentData.items)) {{
+                inboxCurrentData.items = inboxCurrentData.items.filter((x) => String(x.id) !== String(item.id));
+                inboxCurrentData.total = inboxCurrentData.items.length;
+                inboxCurrentData.spamCount = inboxCurrentData.items.filter((x) => x.classification && x.classification.is_spam).length;
+                inboxCurrentData.hamCount = inboxCurrentData.total - inboxCurrentData.spamCount;
+                inboxLastSignature = '';
+                renderInboxSummary(inboxCurrentData);
+                renderInboxMessages(inboxCurrentData.items);
+              }} else {{
+                card.remove();
+              }}
             }} catch (err) {{
               document.getElementById('inboxStatus').className = 'status-msg err';
               document.getElementById('inboxStatus').textContent = err.message;
@@ -1665,15 +1780,19 @@ def render_ui_html(
       }} catch {{}}
     }});
     document.getElementById('inboxNewBtn').addEventListener('click', createNewInboxAddress);
-    document.getElementById('inboxCheckBtn').addEventListener('click', checkForwardedInbox);
+    document.getElementById('inboxCheckBtn').addEventListener('click', () => checkForwardedInbox({{ silent: false }}));
     document.getElementById('inboxAutoPoll').addEventListener('change', (ev) => {{
-      if (inboxPollTimer) {{
-        clearInterval(inboxPollTimer);
-        inboxPollTimer = null;
-      }}
       if (ev.target.checked) {{
-        checkForwardedInbox();
-        inboxPollTimer = setInterval(checkForwardedInbox, 10000);
+        scheduleInboxPoll(true);
+      }} else {{
+        stopInboxPolling();
+      }}
+    }});
+    document.addEventListener('visibilitychange', () => {{
+      if (document.hidden) {{
+        stopInboxPolling();
+      }} else if (shouldPollInbox()) {{
+        scheduleInboxPoll(true);
       }}
     }});
   </script>

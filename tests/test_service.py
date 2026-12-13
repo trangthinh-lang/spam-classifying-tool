@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from http.server import ThreadingHTTPServer
 import base64
 import io
@@ -735,17 +736,20 @@ class SpamClassifierServiceTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(created_email.endswith("@imail.edu.vn"))
 
             # 3. Fetch & analyze forwarded emails — must identify true spammer and NOT blacklist forwarder
-            status, _, body = await _call_asgi(
+            status, headers, body = await _call_asgi(
                 self.app,
                 "GET",
                 "/api/inbox/messages",
                 query_string=f"email={created_email}&autoBlacklist=true",
             )
             self.assertEqual(status, 200)
+            self.assertIn("no-store", headers.get("cache-control", ""))
             data = json.loads(body)["data"]
             self.assertEqual(data["total"], 2)
             self.assertEqual(data["spamCount"], 1)
             self.assertEqual(data["hamCount"], 1)
+            self.assertIn("fetchMs", data)
+            self.assertIn("totalMs", data)
 
             spam_item = data["items"][0]
             self.assertTrue(spam_item["origin"]["is_forwarded"])
@@ -770,6 +774,48 @@ class SpamClassifierServiceTests(unittest.IsolatedAsyncioTestCase):
             )
             self.assertEqual(status, 200)
             self.assertEqual(fake_client.deleted_ids, ["9001"])
+
+    async def test_forwarded_inbox_coalescing_and_message_cache(self) -> None:
+        fetch_calls = 0
+
+        class _SlowTMailClient(TMailClient):
+            def fetch_messages(self, email: str) -> list[dict[str, Any]]:
+                nonlocal fetch_calls
+                fetch_calls += 1
+                time.sleep(0.08)
+                return [
+                    {
+                        "id": 7777,
+                        "subject": "Weekly sync",
+                        "sender_name": "An",
+                        "sender_email": "an@gmail.com",
+                        "date": "13 Dec 2026 10:00 AM",
+                        "datediff": "just now",
+                        "content": "Hi team, meeting at 2pm today.",
+                        "attachments": [],
+                    }
+                ]
+
+        inbox_svc = ForwardedInboxService(
+            client=_SlowTMailClient(base_url="https://imail.edu.vn", api_key="k"),
+            spam_service=self.svc,
+        )
+        # Concurrent calls for same inbox must coalesce into ONE upstream fetch
+        results = await asyncio.gather(
+            asyncio.to_thread(inbox_svc.fetch_and_analyze, "tnt12345@imail.edu.vn"),
+            asyncio.to_thread(inbox_svc.fetch_and_analyze, "tnt12345@imail.edu.vn"),
+            asyncio.to_thread(inbox_svc.fetch_and_analyze, "tnt12345@imail.edu.vn"),
+        )
+        self.assertEqual(fetch_calls, 1)
+        for res in results:
+            self.assertEqual(res["total"], 1)
+            self.assertEqual(res["items"][0]["id"], "7777")
+
+        # Subsequent call should hit per-message classification cache without re-running classify_message
+        with patch.object(self.svc, "classify_message", side_effect=AssertionError("should be cached")):
+            cached_res = inbox_svc.fetch_and_analyze("tnt12345@imail.edu.vn")
+            self.assertEqual(cached_res["total"], 1)
+            self.assertEqual(cached_res["items"][0]["id"], "7777")
 
     async def test_ui_page_is_frameless_and_syncs_theme_with_hub(self) -> None:
         with patch.dict(os.environ, {"VIETOPS_SHARED_SECRET": self.secret}):

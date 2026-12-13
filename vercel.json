@@ -1,4 +1,10 @@
 {
+  "regions": ["sin1"],
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 30
+    }
+  },
   "rewrites": [
     { "source": "/", "destination": "/api?route=ui" },
     { "source": "/favicon.ico", "destination": "/api?route=favicon" },
