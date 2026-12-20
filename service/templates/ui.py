@@ -48,25 +48,25 @@ def render_ui_html(
         "resultTitle": "Analysis Result" if is_en else "Kết quả phân tích",
         "emptyTitle": "Ready to inspect" if is_en else "Sẵn sàng kiểm tra",
         "emptyDesc": (
-            "Enter a sender, subject, or body to evaluate spam risk across 5 detection layers:"
+            "Enter a sender, subject, or body to evaluate spam risk using the spam classification AI engine:"
             if is_en
-            else "Nhập người gửi, tiêu đề hoặc nội dung để chấm điểm rủi ro qua 5 lớp phân tích:"
+            else "Nhập người gửi, tiêu đề hoặc nội dung để phân tích bằng bộ nhận diện spam classification AI:"
         ),
         "layers": (
             [
-                "Local & sefinek blacklisted emails/domains",
-                "234,000+ disposable & suspicious domains (said7388)",
-                "Embedded suspicious URLs & hidden emails in body",
-                "Domain ML model (char n-gram TF-IDF + LogisticRegression)",
-                "Bilingual VN/EN content ML + scam keyword heuristics",
+                "Bilingual VN + EN preprocessing & spam signal extraction (URL, money, phone, OTP, leet-speak)",
+                "TF-IDF (40,000 word 1-2 grams) + Calibrated LinearSVC trained on 72,653 labeled emails",
+                "Self-learning feedback overrides from spam_classifier.db (SQLite)",
+                "Explainable top SPAM / HAM feature weights directly from the SVM hyperplane",
+                "Local manual & auto-detected sender blacklist management",
             ]
             if is_en
             else [
-                "Tra cứu Blacklist cục bộ & sefinek/Blacklisted-Emails",
-                "Tra cứu 234.000+ tên miền đáng ngờ / dùng một lần (said7388)",
-                "Quét liên kết (URL) và email ẩn bên trong nội dung thư",
-                "Mô hình ML tên miền (char n-gram TF-IDF + LogisticRegression)",
-                "Mô hình ML nội dung song ngữ Việt - Anh + từ khóa lừa đảo",
+                "Tiền xử lý song ngữ Việt - Anh & trích xuất tín hiệu (URL, số tiền, SĐT, OTP, ký tự né lọc)",
+                "Mô hình TF-IDF (40.000 từ/cụm 1-2 gram) + Calibrated LinearSVC huấn luyện trên 72.653 email",
+                "Ghi nhận các mẫu tự học (user feedback) từ SQLite spam_classifier.db",
+                "Giải thích trực tiếp các từ khóa/tín hiệu kéo về SPAM hoặc AN TOÀN từ trọng số SVM",
+                "Quản lý Blacklist cục bộ (thủ công & tự động chặn khi phát hiện SPAM)",
             ]
         ),
         "batchTitle": "Batch Spam Screening" if is_en else "Kiểm tra hàng loạt",

@@ -299,20 +299,21 @@ class SpamGuardService:
             if not clf.is_ready:
                 clf.load()
             bl = clf.blacklist
+            content_meta = clf.metrics.get("content_model", {})
             return {
                 "modelReady": clf.is_ready,
                 "threshold": clf.threshold,
-                "suspiciousDomainsCount": len(clf.suspicious_domains),
-                "trustedProvidersCount": len(clf.trusted_provider_domains),
+                "suspiciousDomainsCount": int(content_meta.get("spam_samples", 0)),
+                "trustedProvidersCount": int(content_meta.get("ham_samples", 0)),
                 "blacklist": {
                     "emails": len(bl.emails),
                     "domains": len(bl.domains),
                 },
                 "metrics": clf.metrics,
                 "sources": [
-                    "KayT22/all_email_provider_domains",
-                    "said7388/suspicious-email-domains",
-                    "sefinek/Blacklisted-Emails",
+                    "spam classification AI / processed_data (TREC)",
+                    "spam classification AI / completeSpamAssassin",
+                    "spam classification AI / sms_spam_en + vietnamese_dataset",
                 ],
             }
 

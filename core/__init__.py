@@ -1,11 +1,10 @@
-"""Core SPAM classification & blacklist engine."""
+"""Core SPAM classification engine powered by `spam classification AI`."""
 
 from core.blacklist import BlacklistEntry, BlacklistManager
-from core.classifier import ClassificationResult, PurePythonLinearModel, SpamClassifier
+from core.classifier import ClassificationResult, SpamClassifier
 from core.constants import (
     BLACKLIST_JSON,
     BLACKLIST_TXT,
-    CACHE_DIR,
     DATA_DIR,
     DEMO_SAMPLES,
     LITE_MODEL_PATH,
@@ -17,14 +16,7 @@ from core.constants import (
     SPAM_AI_META_PATH,
     SPAM_AI_MODEL_PATH,
 )
-from core.spam_ai_engine import PurePythonCalibratedSVM, SpamAIEngine, SpamAIPrediction
-from core.datasets import (
-    DatasetLoader,
-    LoadedDatasets,
-    extract_domain,
-    extract_email,
-    normalize_domain,
-)
+from core.datasets import extract_domain, extract_email, normalize_domain
 from core.eml_parser import (
     ParsedEmail,
     parse_email_files,
@@ -37,24 +29,21 @@ from core.file_extractor import (
     extract_messages_from_paths,
 )
 from core.forward_parser import ForwardedOrigin, extract_forwarded_email
+from core.spam_ai_engine import PurePythonCalibratedSVM, SpamAIEngine, SpamAIPrediction
 
 __all__ = [
     "BLACKLIST_JSON",
     "BLACKLIST_TXT",
     "BlacklistEntry",
     "BlacklistManager",
-    "CACHE_DIR",
     "ClassificationResult",
     "DATA_DIR",
     "DEMO_SAMPLES",
-    "DatasetLoader",
     "ForwardedOrigin",
     "LITE_MODEL_PATH",
-    "LoadedDatasets",
     "MODEL_PATH",
     "ParsedEmail",
     "PurePythonCalibratedSVM",
-    "PurePythonLinearModel",
     "SHARED_PUBLIC_PROVIDERS",
     "SPAM_AI_DB_PATH",
     "SPAM_AI_DIR",

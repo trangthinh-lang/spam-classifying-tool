@@ -360,9 +360,10 @@ class SpamClassifierServiceTests(unittest.IsolatedAsyncioTestCase):
     async def test_eml_and_mbox_parse_and_classify_endpoints(self) -> None:
         # Realistic RFC 5322 / MIME UTF-8 base64 .eml (matching Gmail/UIT export format)
         plain_b64 = base64.b64encode(
-            "Kính gửi bạn, mời tham gia khảo sát tại https://tirc.twaea.org.tw/vn-survey2026/".encode(
-                "utf-8"
-            )
+            (
+                "Chào bạn, nhóm mình họp hướng dẫn đồ án và báo cáo tiến độ tuần này "
+                "vào 14h chiều thứ Năm nhé. Link tài liệu: https://tirc.twaea.org.tw/vn-survey2026/"
+            ).encode("utf-8")
         ).decode("ascii")
         legit_eml = (
             "Authentication-Results: mx.google.com;\r\n"

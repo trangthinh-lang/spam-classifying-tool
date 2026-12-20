@@ -24,7 +24,6 @@ from core import (
     BlacklistManager,
     ClassificationResult,
     DEMO_SAMPLES,
-    DatasetLoader,
     ParsedEmail,
     SpamClassifier,
     extract_messages_from_paths,
@@ -87,7 +86,7 @@ def run_interactive(clf: SpamClassifier) -> None:
         print("  1. Kiểm tra tin nhắn (tự động đưa vào blacklist nếu là SPAM)")
         print("  2. Xem danh sách Blacklist (20 mục mới nhất)")
         print("  3. Xóa email/domain khỏi Blacklist")
-        print("  4. Huấn luyện lại mô hình từ 3 nguồn GitHub/Gist")
+        print("  4. Huấn luyện lại mô hình từ thư mục spam classification AI (SQLite)")
         print("  0. Thoát")
         choice = input("Nhập lựa chọn: ").strip()
         if choice == "0":
@@ -141,7 +140,7 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     p_train = sub.add_parser(
-        "train", help="Tải dữ liệu từ 3 nguồn và huấn luyện mô hình"
+        "train", help="Huấn luyện lại mô hình từ thư mục spam classification AI (SQLite)"
     )
     p_train.add_argument(
         "--refresh", action="store_true", help="Tải mới lại dữ liệu từ GitHub"
@@ -330,7 +329,6 @@ __all__ = [
     "BlacklistEntry",
     "BlacklistManager",
     "ClassificationResult",
-    "DatasetLoader",
     "SpamClassifier",
     "main",
     "run_demo",

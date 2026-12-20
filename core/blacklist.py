@@ -91,26 +91,6 @@ class BlacklistManager:
                 except OSError:
                     pass
 
-    def seed_from_sefinek(self, emails: set[str]) -> int:
-        with self._lock:
-            added = 0
-            now = datetime.now(timezone.utc).isoformat()
-            for em in emails:
-                norm = em.strip().lower()
-                if norm and norm not in self.emails:
-                    self.emails[norm] = BlacklistEntry(
-                        value=norm,
-                        kind="email",
-                        reason="Seeded from sefinek/Blacklisted-Emails",
-                        score=1.0,
-                        source="sefinek/Blacklisted-Emails",
-                        added_at=now,
-                    )
-                    added += 1
-            if added:
-                self.save()
-            return added
-
     def add_email(
         self, email: str, reason: str, score: float = 1.0, source: str = "auto-detector"
     ) -> bool:
