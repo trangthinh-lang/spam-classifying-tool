@@ -14,6 +14,13 @@ LITE_MODEL_PATH = DATA_DIR / "spam_model.json.gz"
 BLACKLIST_JSON = DATA_DIR / "blacklist.json"
 BLACKLIST_TXT = DATA_DIR / "blacklist.txt"
 
+# New bilingual SVM + SQLite spam classification core folder
+SPAM_AI_DIR = BASE_DIR / "spam classification AI"
+SPAM_AI_MODEL_PATH = SPAM_AI_DIR / "spam-detector.pkl"
+SPAM_AI_LITE_MODEL_PATH = SPAM_AI_DIR / "spam_ai_lite.json.gz"
+SPAM_AI_META_PATH = SPAM_AI_DIR / "model_meta.json"
+SPAM_AI_DB_PATH = SPAM_AI_DIR / "spam_classifier.db"
+
 GIST_KAYT22_API = "https://api.github.com/gists/e63f5753098231395e13d049ec3ae41e"
 GIST_KAYT22_RAW = (
     "https://gist.githubusercontent.com/KayT22/e63f5753098231395e13d049ec3ae41e"

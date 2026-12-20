@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel AI | Email Spam Detector</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-100 via-blue-50/40 to-slate-100 min-h-screen py-8 px-4 sm:px-6">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Main Container -->
+        <div class="glass rounded-3xl shadow-2xl overflow-hidden border border-slate-200/80">
+            <!-- Header (Sentinel AI inspired by reference repo) -->
+            <div class="bg-slate-900 px-6 sm:px-8 py-6 text-white flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-3 mb-1.5">
+                        <div class="p-2 rounded-xl bg-blue-500/20 border border-blue-400/30">
+                            <i data-lucide="shield-check" class="text-blue-400 w-7 h-7"></i>
+                        </div>
+                        <h1 class="text-2xl font-bold tracking-tight">Sentinel AI</h1>
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30">
+                            VN + EN
+                        </span>
+                    </div>
+                    <p class="text-slate-400 text-sm">
+                        Hệ thống phân loại Email SPAM / HAM dùng Scikit-Learn (TF-IDF + SVM), SQLite & Tự học.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                    <div class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 flex items-center gap-2">
+                        <i data-lucide="database" class="w-4 h-4 text-emerald-400"></i>
+                        <span class="text-slate-300">SQLite: <strong id="hdrTotal" class="text-white">...</strong> mẫu</span>
+                    </div>
+                    <div class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+                        <span class="text-slate-300">CV Acc: <strong id="hdrAcc" class="text-white">...</strong></span>
+                    </div>
+                    <a href="/docs" target="_blank"
+                       class="px-3 py-2 rounded-xl bg-blue-600/90 hover:bg-blue-500 text-white font-semibold transition flex items-center gap-1.5">
+                        <i data-lucide="code-2" class="w-4 h-4"></i>
+                        API Docs
+                    </a>
+                </div>
+            </div>
+
+            <!-- Body Grid -->
+            <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7">
+                <!-- Left Column: Analyzer + Result + Self-Learning -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="emailInput" class="text-sm font-semibold text-slate-700">
+                                Nội dung Email / Tin nhắn cần kiểm tra
+                            </label>
+                            <button onclick="clearInput()" class="text-xs text-slate-400 hover:text-slate-600 font-medium">
+                                Xóa nội dung
+                            </button>
+                        </div>
+                        <textarea id="emailInput" rows="6"
+                            class="w-full p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-y text-slate-700 text-sm leading-relaxed bg-white"
+                            placeholder="Dán nội dung email (Tiếng Việt hoặc Tiếng Anh) vào đây để phân tích..."></textarea>
+
+                        <!-- Quick Sample Chips -->
+                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-medium text-slate-400">Thử nhanh:</span>
+                            <button onclick="fillSample('vn_spam')"
+                                class="text-xs px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition">
+                                VN Spam
+                            </button>
+                            <button onclick="fillSample('vn_ham')"
+                                class="text-xs px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition">
+                                VN Bình thường
+                            </button>
+                            <button onclick="fillSample('en_spam')"
+                                class="text-xs px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition">
+                                EN Spam
+                            </button>
+                            <button onclick="fillSample('en_ham')"
+                                class="text-xs px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition">
+                                EN Normal
+                            </button>
+                        </div>
+                    </div>
+
+                    <button onclick="analyzeEmail()" id="btnAnalyze"
+                        class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold py-3.5 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-200/70">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                        Phân tích Email (Analyze Message)
+                    </button>
+
+                    <!-- Result Container -->
+                    <div id="resultContainer" class="hidden space-y-4">
+                        <!-- Verdict Banner -->
+                        <div id="resultBox" class="p-5 rounded-2xl border-2 flex items-start gap-4">
+                            <div id="iconBox" class="p-3 rounded-xl shrink-0"></div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h3 id="resultStatus" class="text-lg font-bold"></h3>
+                                    <span id="confidenceBadge" class="text-xs font-bold px-2.5 py-1 rounded-full"></span>
+                                </div>
+                                <p id="resultText" class="text-sm opacity-90 mt-0.5"></p>
+                                <p id="overrideNote" class="text-xs font-medium mt-1.5 hidden"></p>
+                            </div>
+                        </div>
+
+                        <!-- Probability Bars -->
+                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="text-red-700">Xác suất SPAM</span>
+                                    <span id="spamPctText" class="text-red-700">0%</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                                    <div id="spamBar" class="bg-red-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="text-emerald-700">Xác suất HAM (An toàn)</span>
+                                    <span id="hamPctText" class="text-emerald-700">0%</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                                    <div id="hamBar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Signals -->
+                            <div id="signalsWrapper" class="pt-2 border-t border-slate-200/80 space-y-2 hidden">
+                                <div id="spamSignalsRow" class="hidden">
+                                    <span class="text-xs font-semibold text-slate-600 block mb-1">Dấu hiệu nghi ngờ SPAM:</span>
+                                    <div id="spamSignals" class="flex flex-wrap gap-1.5"></div>
+                                </div>
+                                <div id="hamSignalsRow" class="hidden">
+                                    <span class="text-xs font-semibold text-slate-600 block mb-1">Dấu hiệu hướng về HAM:</span>
+                                    <div id="hamSignals" class="flex flex-wrap gap-1.5"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Self-Learning Feedback Box -->
+                        <div id="feedbackCard" class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                                        <i data-lucide="brain" class="w-4 h-4 text-blue-600"></i>
+                                        Phân tích trên có chính xác không?
+                                    </h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">
+                                        Phản hồi của bạn sẽ lưu vào SQLite và tự học lại mô hình SVM ngay lập tức.
+                                    </p>
+                                </div>
+                                <div id="feedbackButtons" class="flex items-center gap-2 shrink-0">
+                                    <button onclick="sendFeedback(true)" id="btnConfirmOk"
+                                        class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                                        <i data-lucide="check" class="w-4 h-4"></i>
+                                        Đúng — Tự học
+                                    </button>
+                                    <button onclick="sendFeedback(false)" id="btnConfirmWrong"
+                                        class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                        <span id="wrongBtnLabel">Sai — Sửa nhãn</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="feedbackStatus" class="hidden mt-2.5 text-xs font-medium px-3 py-2 rounded-xl"></div>
+                        </div>
+
+                        <!-- Similar Emails from SQLite -->
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-1.5">
+                                <i data-lucide="layers" class="w-4 h-4 text-slate-400"></i>
+                                Đối chiếu dữ liệu đã gắn nhãn trong SQLite (Top tương đồng)
+                            </h4>
+                            <div id="similarList" class="space-y-2.5 text-xs"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: SQLite Stats & History -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Database Stats Card -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                                <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-600"></i>
+                                Thống kê SQLite & Mô hình
+                            </h2>
+                            <button onclick="retrainModel()" id="btnRetrain"
+                                class="text-xs px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold transition flex items-center gap-1">
+                                <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                                Retrain
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5 mb-4">
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+                                <div class="text-[11px] text-slate-500 font-medium">SPAM</div>
+                                <div id="statSpam" class="text-lg font-bold text-red-600">-</div>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+                                <div class="text-[11px] text-slate-500 font-medium">HAM</div>
+                                <div id="statHam" class="text-lg font-bold text-emerald-600">-</div>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 text-center">
+                                <div class="text-[11px] text-slate-500 font-medium">Tự học</div>
+                                <div id="statLearned" class="text-lg font-bold text-blue-600">-</div>
+                            </div>
+                        </div>
+
+                        <div id="datasetBreakdown" class="space-y-1.5 text-xs mb-3"></div>
+
+                        <div class="pt-3 border-t border-slate-200 text-[11px] text-slate-500 space-y-1">
+                            <div class="flex justify-between">
+                                <span>Mô hình:</span>
+                                <span class="font-semibold text-slate-700">TF-IDF + Calibrated SVM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Độ chính xác Hold-out / CV:</span>
+                                <span id="statMetrics" class="font-semibold text-slate-700">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Phản hồi người dùng:</span>
+                                <span id="statFeedbackAcc" class="font-semibold text-slate-700">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent History Card -->
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                                <i data-lucide="history" class="w-4 h-4 text-blue-600"></i>
+                                Lịch sử kiểm tra & tự học
+                            </h2>
+                            <button onclick="loadDashboard()" class="text-xs text-blue-600 hover:underline font-medium">
+                                Làm mới
+                            </button>
+                        </div>
+                        <div id="historyList" class="space-y-2.5 max-h-80 overflow-y-auto pr-1 text-xs">
+                            <p class="text-slate-400 text-center py-4">Đang tải lịch sử...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="bg-slate-50 px-6 py-3.5 text-center border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+                <span class="font-medium tracking-wider uppercase">Powered by Scikit-Learn, SQLite & FastAPI</span>
+                <span>API Endpoints: <code class="text-slate-600">POST /predict</code> · <code class="text-slate-600">POST /feedback</code> · <code class="text-slate-600">GET /stats</code></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        let lastAnalysis = null;
+
+        const SAMPLES = {
+            vn_spam: "CHÚC MỪNG BẠN ĐÃ TRÚNG THƯỞNG 5.000.000 VNĐ TỪ TECHCOMBANK! Nhấn ngay http://freegift.xyz/claim hoặc gọi 0912345678 trong 24h để nhận thưởng!",
+            vn_ham: "Tối nay 7h nhóm mình họp ôn thi ở thư viện nhé, cậu nhớ mang theo slide bài thuyết trình.",
+            en_spam: "URGENT! You have won a FREE £2000 Cash Prize! Call 09061701461 now or visit www.claimprize.co.uk. Claim code KL341.",
+            en_ham: "Hi, just checking if we are still meeting for coffee tomorrow afternoon around 3pm?"
+        };
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function fillSample(key) {
+            document.getElementById("emailInput").value = SAMPLES[key];
+            document.getElementById("emailInput").focus();
+        }
+
+        function clearInput() {
+            document.getElementById("emailInput").value = "";
+            document.getElementById("resultContainer").classList.add("hidden");
+            lastAnalysis = null;
+        }
+
+        async function loadDashboard() {
+            try {
+                const [statsRes, histRes] = await Promise.all([
+                    fetch("/stats"),
+                    fetch("/history?limit=12")
+                ]);
+                const statsData = await statsRes.json();
+                const histData = await histRes.json();
+
+                const s = statsData.stats;
+                const m = statsData.model || {};
+
+                document.getElementById("hdrTotal").innerText = s.total_emails.toLocaleString();
+                document.getElementById("hdrAcc").innerText = m.cv_accuracy ? `${m.cv_accuracy}%` : (m.accuracy ? `${m.accuracy}%` : "N/A");
+                document.getElementById("statSpam").innerText = s.spam_count.toLocaleString();
+                document.getElementById("statHam").innerText = s.ham_count.toLocaleString();
+                document.getElementById("statLearned").innerText = s.learned_count.toLocaleString();
+
+                const accParts = [];
+                if (m.accuracy) accParts.push(`${m.accuracy}%`);
+                if (m.cv_accuracy) accParts.push(`CV ${m.cv_accuracy}%`);
+                document.getElementById("statMetrics").innerText = accParts.join(" / ") || "-";
+
+                document.getElementById("statFeedbackAcc").innerText =
+                    s.feedback_total > 0
+                        ? `${s.feedback_correct}/${s.feedback_total} (${s.feedback_accuracy.toFixed(1)}%)`
+                        : "Chưa có phản hồi";
+
+                const bd = document.getElementById("datasetBreakdown");
+                bd.innerHTML = (s.by_dataset || []).map(ds => `
+                    <div class="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-slate-200/80">
+                        <span class="font-medium text-slate-700 truncate">${escapeHtml(ds.dataset_name)}</span>
+                        <span class="text-slate-500 shrink-0 ml-2">
+                            <strong class="text-slate-800">${ds.total.toLocaleString()}</strong>
+                            (S:${ds.spam} / H:${ds.ham})
+                        </span>
+                    </div>
+                `).join("");
+
+                const hl = document.getElementById("historyList");
+                const rows = histData.history || [];
+                if (!rows.length) {
+                    hl.innerHTML = `<p class="text-slate-400 text-center py-4">Chưa có phiên kiểm tra nào được ghi nhận.</p>`;
+                } else {
+                    hl.innerHTML = rows.map(r => {
+                        const badge = r.is_correct === 1
+                            ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-semibold">ĐÚNG</span>`
+                            : (r.is_correct === 0
+                                ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-semibold">ĐÃ SỬA → ${(r.actual_category || "").toUpperCase()}</span>`
+                                : `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">BỎ QUA</span>`);
+                        const predColor = r.predicted_category === "spam" ? "text-red-600" : "text-emerald-600";
+                        return `
+                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="font-bold ${predColor}">${r.predicted_category.toUpperCase()} (${(r.confidence * 100).toFixed(1)}%)</span>
+                                    ${badge}
+                                </div>
+                                <p class="text-slate-600 line-clamp-2">${escapeHtml(r.message)}</p>
+                                <div class="text-[10px] text-slate-400 mt-1">${escapeHtml(r.created_at)}</div>
+                            </div>
+                        `;
+                    }).join("");
+                }
+            } catch (e) {
+                console.error("Dashboard load error:", e);
+            }
+        }
+
+        async function analyzeEmail() {
+            const email = document.getElementById("emailInput").value.trim();
+            const btn = document.getElementById("btnAnalyze");
+
+            if (email.length <= 10) {
+                alert("mail is not valid");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<span class="animate-spin inline-block">⏳</span> Đang phân tích...`;
+
+            try {
+                const response = await fetch("/predict", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email })
+                });
+
+                if (!response.ok) {
+                    const err = await response.json();
+                    throw new Error(err.detail || "Lỗi máy chủ");
+                }
+
+                const data = await response.json();
+                lastAnalysis = { email, ...data };
+                renderResult(data);
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Không thể phân tích email: " + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="search" class="w-5 h-5"></i> Phân tích Email (Analyze Message)`;
+                lucide.createIcons();
+            }
+        }
+
+        function renderResult(data) {
+            const resultContainer = document.getElementById("resultContainer");
+            const resultBox = document.getElementById("resultBox");
+            const iconBox = document.getElementById("iconBox");
+            const resultStatus = document.getElementById("resultStatus");
+            const resultText = document.getElementById("resultText");
+            const confidenceBadge = document.getElementById("confidenceBadge");
+            const overrideNote = document.getElementById("overrideNote");
+
+            resultContainer.classList.remove("hidden");
+
+            if (data.is_spam) {
+                resultBox.className = "p-5 rounded-2xl border-2 flex items-start gap-4 bg-red-50 border-red-200 text-red-900";
+                iconBox.className = "p-3 rounded-xl shrink-0 bg-red-200/80 text-red-600";
+                iconBox.innerHTML = `<i data-lucide="alert-triangle" class="w-6 h-6"></i>`;
+                resultStatus.innerText = "Phát hiện SPAM (Spam Detected)";
+                resultText.innerText = "Email này có dấu hiệu thư rác, quảng cáo hoặc lừa đảo (phishing).";
+                confidenceBadge.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-red-200 text-red-800";
+                document.getElementById("wrongBtnLabel").innerText = "Sai — Đổi thành HAM";
+            } else {
+                resultBox.className = "p-5 rounded-2xl border-2 flex items-start gap-4 bg-emerald-50 border-emerald-200 text-emerald-900";
+                iconBox.className = "p-3 rounded-xl shrink-0 bg-emerald-200/80 text-emerald-700";
+                iconBox.innerHTML = `<i data-lucide="check-circle-2" class="w-6 h-6"></i>`;
+                resultStatus.innerText = "Email An Toàn (Not Spam)";
+                resultText.innerText = "Email này có vẻ hợp lệ và bình thường (HAM).";
+                confidenceBadge.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-800";
+                document.getElementById("wrongBtnLabel").innerText = "Sai — Đổi thành SPAM";
+            }
+            confidenceBadge.innerText = `Độ tin cậy ${data.confidence.toFixed(2)}%`;
+
+            if (data.matched_feedback_override) {
+                overrideNote.classList.remove("hidden");
+                overrideNote.innerText = "✓ Khớp trực tiếp với mẫu bạn đã tự dạy hệ thống trước đó.";
+            } else {
+                overrideNote.classList.add("hidden");
+            }
+
+            document.getElementById("spamPctText").innerText = `${data.spam_probability.toFixed(2)}%`;
+            document.getElementById("hamPctText").innerText = `${data.ham_probability.toFixed(2)}%`;
+            document.getElementById("spamBar").style.width = `${data.spam_probability}%`;
+            document.getElementById("hamBar").style.width = `${data.ham_probability}%`;
+
+            // Signals
+            const hasSpamSig = (data.top_spam_signals || []).length > 0;
+            const hasHamSig = (data.top_ham_signals || []).length > 0;
+            document.getElementById("signalsWrapper").classList.toggle("hidden", !hasSpamSig && !hasHamSig);
+
+            document.getElementById("spamSignalsRow").classList.toggle("hidden", !hasSpamSig);
+            document.getElementById("spamSignals").innerHTML = (data.top_spam_signals || []).map(s =>
+                `<span class="px-2 py-0.5 rounded-md bg-red-100 text-red-800 text-[11px] font-medium border border-red-200">${escapeHtml(s.feature)} (+${s.score})</span>`
+            ).join("");
+
+            document.getElementById("hamSignalsRow").classList.toggle("hidden", !hasHamSig);
+            document.getElementById("hamSignals").innerHTML = (data.top_ham_signals || []).map(s =>
+                `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-medium border border-emerald-200">${escapeHtml(s.feature)} (${s.score})</span>`
+            ).join("");
+
+            // Similar labeled emails
+            const simEl = document.getElementById("similarList");
+            if (!(data.similar_emails || []).length) {
+                simEl.innerHTML = `<p class="text-slate-400">Không tìm thấy mẫu tương đồng rõ rệt trong SQLite.</p>`;
+            } else {
+                simEl.innerHTML = data.similar_emails.map((sim, idx) => {
+                    const tagClass = sim.category === "spam"
+                        ? "bg-red-100 text-red-700 border-red-200"
+                        : "bg-emerald-100 text-emerald-700 border-emerald-200";
+                    const src = sim.source === "user_feedback" ? "tự học" : sim.dataset_name;
+                    return `
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="px-1.5 py-0.5 rounded border font-bold text-[10px] ${tagClass}">${sim.category.toUpperCase()}</span>
+                                    <span class="text-slate-500 font-medium">#${sim.id} · ${escapeHtml(src)}</span>
+                                </div>
+                                <span class="font-bold text-blue-600">Tương đồng ${sim.similarity}%</span>
+                            </div>
+                            <p class="text-slate-700 leading-relaxed">${escapeHtml(sim.message)}</p>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            // Reset feedback bar
+            document.getElementById("feedbackButtons").classList.remove("hidden");
+            document.getElementById("btnConfirmOk").disabled = false;
+            document.getElementById("btnConfirmWrong").disabled = false;
+            document.getElementById("feedbackStatus").classList.add("hidden");
+
+            lucide.createIcons();
+        }
+
+        async function sendFeedback(isCorrect) {
+            if (!lastAnalysis) return;
+
+            const actualCategory = isCorrect
+                ? lastAnalysis.category
+                : (lastAnalysis.category === "spam" ? "ham" : "spam");
+
+            const btnOk = document.getElementById("btnConfirmOk");
+            const btnWrong = document.getElementById("btnConfirmWrong");
+            const statusEl = document.getElementById("feedbackStatus");
+
+            btnOk.disabled = true;
+            btnWrong.disabled = true;
+            statusEl.className = "mt-2.5 text-xs font-medium px-3 py-2 rounded-xl bg-blue-100 text-blue-800";
+            statusEl.innerText = "⏳ Đang lưu phản hồi vào SQLite và tự học lại mô hình SVM...";
+            statusEl.classList.remove("hidden");
+
+            try {
+                const res = await fetch("/feedback", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        email: lastAnalysis.email,
+                        predicted_category: lastAnalysis.category,
+                        actual_category: actualCategory,
+                        confidence: lastAnalysis.confidence
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || "Lỗi khi lưu phản hồi");
+
+                document.getElementById("feedbackButtons").classList.add("hidden");
+                statusEl.className = "mt-2.5 text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-200";
+                statusEl.innerText = "✓ " + data.message;
+                await loadDashboard();
+            } catch (e) {
+                btnOk.disabled = false;
+                btnWrong.disabled = false;
+                statusEl.className = "mt-2.5 text-xs font-semibold px-3 py-2 rounded-xl bg-red-100 text-red-800";
+                statusEl.innerText = "Lỗi: " + e.message;
+            }
+        }
+
+        async function retrainModel() {
+            const btn = document.getElementById("btnRetrain");
+            btn.disabled = true;
+            btn.innerHTML = `<span class="animate-spin inline-block">⏳</span> Training...`;
+            try {
+                const res = await fetch("/retrain", { method: "POST" });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || "Lỗi retrain");
+                await loadDashboard();
+                alert(`Đã huấn luyện lại mô hình thành công (${data.model.train_seconds}s) — Hold-out Accuracy: ${data.model.accuracy}%`);
+            } catch (e) {
+                alert("Lỗi khi huấn luyện lại: " + e.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="cpu" class="w-3.5 h-3.5"></i> Retrain`;
+                lucide.createIcons();
+            }
+        }
+
+        // Ctrl+Enter shortcut to analyze
+        document.getElementById("emailInput").addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                analyzeEmail();
+            }
+        });
+
+        loadDashboard();
+    </script>
+</body>
+</html>

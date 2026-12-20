@@ -12,3 +12,15 @@ data/cache/
 data/spam_model.joblib
 *.eml
 *.mbox
+
+# Heavy local datasets, archives, and SQLite DB inside spam classification AI
+spam classification AI/*.db
+spam classification AI/*.zip
+spam classification AI/archive*/
+spam classification AI/datasets/
+spam classification AI/processed_data.csv
+spam classification AI/sms_dataset.csv
+spam classification AI/spamc1.csv
+spam classification AI/spamham.csv
+spam classification AI/SMSSpamCollection.txt
+spam classification AI/SMSSpamClassification.ipynb

@@ -1,0 +1,24 @@
+{
+  "model_type": "ColumnTransformer(TfidfVectorizer) + Calibrated LinearSVC",
+  "trained_at": "2026-12-19 00:04:13",
+  "total_samples": 72653,
+  "spam_samples": 39254,
+  "ham_samples": 33399,
+  "user_feedback_samples": 7,
+  "accuracy": 98.2,
+  "precision": 98.43,
+  "recall": 98.23,
+  "f1_score": 98.33,
+  "cv_accuracy": 98.1,
+  "confusion_matrix": [
+    [
+      6557,
+      123
+    ],
+    [
+      139,
+      7712
+    ]
+  ],
+  "train_seconds": 253.92
+}
